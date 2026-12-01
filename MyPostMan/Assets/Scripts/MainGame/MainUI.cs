@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class MainUI : MonoBehaviour
 {
@@ -13,6 +15,11 @@ public class MainUI : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void LoadLevel()
+    {
+        SceneManager.LoadScene("LevelScene");
     }
 
     public void Quit()
