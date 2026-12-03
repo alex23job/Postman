@@ -2,6 +2,19 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    [SerializeField] private LevelUI levelUI;
+    [SerializeField] private PlayerMovement player;
+
+    private Village currentVillageInfo = null;
+
+    private int currentVillage = 0;
+    private float deliveryTime = 0;
+    private float timer = 0;
+    private bool isDelivery = false;
+
+    public int CurrentVillage { get { return currentVillage; } }
+    public int DeliveryTime { get { return Mathf.RoundToInt(deliveryTime); } }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +24,29 @@ public class LevelManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (isDelivery)
+        {
+            timer += Time.deltaTime;
+            if (timer > 0.2f)
+            {
+                deliveryTime += 5 * timer;
+                timer = 0;
+                levelUI.ViewTime(Mathf.RoundToInt(deliveryTime));
+            }
+        }
+    }
+
+    public void MoveToVillage(int numVillage)
+    {
+        currentVillage = numVillage;
+        deliveryTime = 0;
+        levelUI.ViewTime(0);
+        player.ResetVillagePos();
+        isDelivery = true;
+    }
+
+    public void StopDelivery()
+    {
+        isDelivery = false;
     }
 }

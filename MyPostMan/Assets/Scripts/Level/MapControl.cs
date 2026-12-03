@@ -4,8 +4,11 @@ using UnityEngine.UI;
 
 public class MapControl : MonoBehaviour
 {
+    [SerializeField] private LevelManager levelManager;
+    [SerializeField] private GameObject mapPanel;
     [SerializeField] private TailPath[] tailPaths;
     [SerializeField] private RectTransform postCar;
+    [SerializeField] private Text txtTime;
 
     private TailPath currentTailPath = null;
     private int currentTailIndex = 0;
@@ -16,12 +19,43 @@ public class MapControl : MonoBehaviour
     private Vector3 startPos;
     private Vector2 canvasSize;
 
+    private int restTime = 480;
+    private int[] VillageMoveTimes = { 30, 35, 25, 35, 35, 25, 25, 30 };
+
+    public int RestTime { get { return restTime; } }
+
+    private void OnEnable()
+    {
+        EffectSignals.OnSendPairVillageTime += ReceiveVillageTime;
+        
+    }
+
+    private void OnDisable()
+    {
+        EffectSignals.OnSendPairVillageTime -= ReceiveVillageTime;
+    }
+
+    private void ReceiveVillageTime(Pair pair)
+    {
+        restTime -= pair.Value;
+        if (restTime < 0)
+        {   //  Завершить день
+            restTime = 0;
+            CloseDay();
+        }
+        else
+        {
+
+        }
+        ViewTime(restTime);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         startPos = postCar.position;
         canvasSize = new Vector2(Screen.width, Screen.height);
+        ViewTime(restTime);
     }
 
     // Update is called once per frame
@@ -33,11 +67,22 @@ public class MapControl : MonoBehaviour
             if (timer > 0.1f)
             {
                 timer = 0;
+                int dTm = Mathf.RoundToInt((VillageMoveTimes[currentTailIndex % 8] * countTimer) / (float)maxTimer);
+                if (restTime - dTm > 0) ViewTime(restTime - dTm);
+                else
+                {
+                    countTimer = 0;
+                    restTime = 0;
+                    CloseDay();
+                }
                 countTimer++;
                 if (countTimer > maxTimer)
                 {   //  приехали
                     isMoving = false;
                     countTimer = 0;
+                    restTime -= VillageMoveTimes[currentTailIndex % 8];
+                    levelManager.MoveToVillage(currentTailIndex);
+                    mapPanel.SetActive(false);
                 }
                 else
                 {
@@ -58,10 +103,15 @@ public class MapControl : MonoBehaviour
         }
     }
 
+    public void ViewTime(int minute)
+    {
+        txtTime.text = $"{(minute / 60):D02}:{(minute % 60):D02}";
+    }
+
     public void BeginMarshrut()
     {
         currentTailIndex %= tailPaths.Length;
-        print($"currentTailIndex = {currentTailIndex} maxPath = {tailPaths.Length}");
+        //print($"currentTailIndex = {currentTailIndex} maxPath = {tailPaths.Length}");
         SelectTail(currentTailIndex);
         currentTailIndex++;
     }
@@ -82,7 +132,7 @@ public class MapControl : MonoBehaviour
             currentTailIndex = numTail;
             startPos = new Vector3(currentTailPath.startX, currentTailPath.startY, 0);
             isMoving = true;
-            print($"TailPath = {currentTailPath}    startPos = {startPos}");
+            //print($"TailPath = {currentTailPath}    startPos = {startPos}");
         }
     }
 }
