@@ -20,6 +20,9 @@ public class ThirdCameraController : MonoBehaviour
     private float yaw; // Угол поворота вокруг оси (X)
 
     private bool isNotLook = true;
+
+    private Vector3 camVel;
+
     private void OnEnable()
     {
         if (zoomAction != null) zoomAction.action.Enable();
@@ -43,15 +46,25 @@ public class ThirdCameraController : MonoBehaviour
     private void LateUpdate()
     {
         if (isNotLook) return;
+        bool hitThisFrame = false;
         // 1. Обработка зума (колесико)
         HandleZoom();
         // 2. Обработка вращения (если захотите добавить зажатую ПКМ)
         // HandleRotation();
+        Vector3 shoulder = target.position + Vector3.up * 1.5f;
+           
         Vector3 targetForward = target.forward;
         Vector3 desiredPosition = target.position - (targetForward * currentDistance);
-        desiredPosition.y = target.position.y + 2f; // 2f - примерная высота камеры над землей
+        desiredPosition.y = target.position.y + 1.2f + 0.1f * currentDistance; // 2f - примерная высота камеры над землей
+        if (Physics.Linecast(shoulder, desiredPosition, out RaycastHit hit, LayerMask.GetMask("Default")))
+        {
+            desiredPosition = hit.point + hit.normal * 0.2f;
+            hitThisFrame = hit.collider != null;
+        }
         // 3. Установка позиции
-        transform.position = Vector3.Lerp(transform.position, desiredPosition, Time.deltaTime * 10f);
+        if (hitThisFrame) transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref camVel, 0.1f);
+        else transform.position = Vector3.Lerp(transform.position, desiredPosition, Time.deltaTime * 10f);
+        //transform.position = Vector3.Lerp(transform.position, desiredPosition, Time.deltaTime * 10f);
         //Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
         //Vector3 position = target.position - (rotation * Vector3.forward * currentDistance);
         //transform.position = position;
