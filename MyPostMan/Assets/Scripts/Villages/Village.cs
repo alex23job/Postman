@@ -1,11 +1,30 @@
 using System;
 using System.Text;
 using System.Collections.Generic;
-using UnityEngine;
 
 [Serializable]
 public class Village
 {
+    public static Village GenerateVillage(int numVil)
+    {
+        Village village = new Village();
+        int i, countHouse, numberHouse, rndHouse;
+        List<int> nums = new List<int>();
+        for (i = 0; i < 18; i++) nums.Add(i);
+        Random rand = new Random();
+        village.numStoreName = numVil;
+        village.numVillageName = numVil;
+        countHouse = rand.Next(7, 12);
+        for (i = 0; i < countHouse; i++)
+        {
+            rndHouse = nums[rand.Next(nums.Count)];
+            nums.Remove(rndHouse);
+            numberHouse = 1000 * numVil + 10 * rndHouse + rand.Next(3);
+            village.houses.Add(HouseInfo.GenerateHouse(numberHouse));
+        }
+        return village;
+    }
+
     private int numVillageName = 0;
     private int numStoreName = 0;
     private int oldWeather = 0;
@@ -14,6 +33,7 @@ public class Village
     public Village() { }
     public Village(string csv, char sep = '=')
     {
+        int i;
         string[] ar = csv.Split(sep, StringSplitOptions.RemoveEmptyEntries);
         if (ar.Length >= 3)
         {
@@ -21,7 +41,7 @@ public class Village
             if (int.TryParse(ar[1], out int ns)) numStoreName = ns;
             if (int.TryParse(ar[2], out int ow)) oldWeather = ow;
             houses.Clear();
-            for (int i = 3; i < ar.Length; i++)
+            for (i = 3; i < ar.Length; i++)
             {
                 houses.Add(new HouseInfo(ar[i]));
             }
@@ -31,6 +51,7 @@ public class Village
     public string StoreName {  get { return RegionsInfo.GetStoreName(numStoreName); } }
     public string VillageName { get { return RegionsInfo.GetVillageName(numVillageName); } }
     public int OldWeather { get { return oldWeather; } }
+    public int CountHouse {  get { return houses.Count; } }
 
     //public void SetInfo(string nm_st, string nm_vil)
     //{
@@ -41,6 +62,12 @@ public class Village
     public void SetWeather(int wt)
     {
         oldWeather = wt;
+    }
+
+    public HouseInfo GetHouseInfo(int num)
+    {
+        if (num >= 0 && num < houses.Count) return houses[num];
+        return null;
     }
 
     public string ToCsvString(char sep='=')

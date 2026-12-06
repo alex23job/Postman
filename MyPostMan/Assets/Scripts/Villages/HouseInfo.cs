@@ -3,24 +3,41 @@ using System;
 [Serializable]
 public class HouseInfo
 {
-    private int id = 0;
-    private int countWindows = 0;
-    private int numRoofColor = 0;
-    private int numFence = 0;
-    private int paramGateDoorWalls = 0;
+    public static HouseInfo GenerateHouse(int hid)
+    {
+        Random rnd = new Random();
+        HouseInfo info = new HouseInfo();
+        info.id = hid;
+        info.countWindows = 100 * (rnd.Next(3)) + 10 * (rnd.Next(3)) + (rnd.Next(3));
+        info.numRoofColor = rnd.Next(9);
+        info.numFence = 10 * rnd.Next(7) + rnd.Next(2);
+        info.paramGateDoorWalls = 100 * rnd.Next(3) + 10 * rnd.Next(2) + rnd.Next(7);
+        return info;
+    }
+
+    private int id = 0; //  [1][2][3] => 1 - village, 2 - house position, 3 - house prefab
+    private int countWindows = 0;   //  [1][2][3] => 1 - windows rights, 2 - windows left, 3 - windows back 
+    private int numRoofColor = 0;   //  number roof material
+    private int numFence = 0;   //  [1][2] => 1 - color, 2 - type fence
+    private int paramGateDoorWalls = 0; //  [1][2][3] => 1 - type msgBox, 2 - type door, 3 - number wall material
 
 
     /// <summary>
-    /// Номер позиции дома из списка возможных позиций
+    /// Тысячи - номер деревни,
+    /// Сотни и десятки - Номер позиции дома из списка возможных позиций,
+    /// Единицы - номер префаба дома (0 - средний, 1 - маленький, 2 - большой)
     /// </summary>
     public int ID { get { return id; } }
+    public int NumPrefab { get { return id % 10; } }
+
+    public int NumPosition { get { return (id / 10) % 100; } }
     public int CountWindows { get { return countWindows; } }
     public int NumRoofColor {  get { return numRoofColor; } }
     public int NumFence { get { return numFence; } }
     public int ParamGateDoorWalls { get { return paramGateDoorWalls; } }
 
     public HouseInfo() { }
-    public HouseInfo(string csv, char sep = '%') 
+    public HouseInfo(string csv, char sep = '$') 
     {
         string[] ar = csv.Split(sep, StringSplitOptions.RemoveEmptyEntries);
         if (ar.Length >= 5)
@@ -42,7 +59,7 @@ public class HouseInfo
         this.paramGateDoorWalls = paramGateDoorWalls;
     }
 
-    public string ToCsvString(char sep = '%')
+    public string ToCsvString(char sep = '$')
     {
         return $"{countWindows}{sep}{numRoofColor}{sep}{numFence}{sep}{paramGateDoorWalls}{sep}{id}{sep}";
     }

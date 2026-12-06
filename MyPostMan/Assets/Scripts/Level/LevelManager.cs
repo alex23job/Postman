@@ -4,8 +4,11 @@ public class LevelManager : MonoBehaviour
 {
     [SerializeField] private LevelUI levelUI;
     [SerializeField] private PlayerMovement player;
+    [SerializeField] private VillageControl villageControl;
 
     private Village currentVillageInfo = null;
+
+    private RegionsInfo regionsInfo = null;
 
     private int currentVillage = 0;
     private float deliveryTime = 0;
@@ -18,7 +21,7 @@ public class LevelManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        regionsInfo = new RegionsInfo(GameManager.Instance.totalRegionInfo);
     }
 
     // Update is called once per frame
@@ -43,10 +46,17 @@ public class LevelManager : MonoBehaviour
         levelUI.ViewTime(0);
         player.ResetVillagePos();
         isDelivery = true;
+        currentVillageInfo = regionsInfo.GetVillageInfo(currentVillage);
+        if (currentVillageInfo != null)
+        {
+            villageControl.SetVillageInfo(currentVillageInfo);
+        }
     }
 
     public void StopDelivery()
     {
         isDelivery = false;
     }
+
+
 }

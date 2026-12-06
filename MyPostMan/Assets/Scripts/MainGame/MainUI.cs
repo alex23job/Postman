@@ -22,6 +22,14 @@ public class MainUI : MonoBehaviour
         SceneManager.LoadScene("LevelScene");
     }
 
+    public void NewGame()
+    {
+        GameManager.Instance.totalRegionInfo = RegionsInfo.GenerateRegion();
+        GameManager.Instance.SaveGame();
+        print(GameManager.Instance.totalRegionInfo);
+        SceneManager.LoadScene("LevelScene");
+    }
+
     public void Quit()
     {
         Application.Quit();
