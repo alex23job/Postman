@@ -12,7 +12,7 @@ public class PostBoxControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SetNumberBox(0);
+        //SetNumberBox(0);
         selectRect.SetActive(false);
         SetMsgDelivery(false);
     }
@@ -20,6 +20,7 @@ public class PostBoxControl : MonoBehaviour
     public void SetNumberBox(int num)
     {
         currentNumBox = num;
+        //print($"currentNumBox = {currentNumBox}");
         for (int i = 0; i < postBoxs.Length; i++)
         {
             postBoxs[i].SetActive(i == currentNumBox);

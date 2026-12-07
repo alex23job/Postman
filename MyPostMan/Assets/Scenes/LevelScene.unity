@@ -5187,10 +5187,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillageControl
   housePrefabs:
   - {fileID: 904267661683745697, guid: 3c6b4b4e297a4fd4d83901eed11be9d0, type: 3}
+  - {fileID: 7136341204580058102, guid: d62a6e66c9ed2694cbde92742d82b266, type: 3}
+  - {fileID: 3799959233814439868, guid: 6caa54b834294924985024590e7eb9f2, type: 3}
   groundPrefabs:
   - {fileID: 2090675689727193769, guid: 46058f6e67aa7f2449293dc6fd3cbcf6, type: 3}
   - {fileID: 2919720288830189101, guid: 40b8596fe42910643a27b64feded70e0, type: 3}
   - {fileID: 5747781399035109366, guid: 930ae6718b488c04a8f665b6e699f8ff, type: 3}
+  storeControl: {fileID: 1012073697}
 --- !u!1 &1586335750
 GameObject:
   m_ObjectHideFlags: 0
@@ -6457,7 +6460,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 39e8f01f169b8ca4abaa1b121a3666cc, type: 3}
+    m_Font: {fileID: 12800000, guid: 254f1255b55674546adff1ba92a9bdfe, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 1

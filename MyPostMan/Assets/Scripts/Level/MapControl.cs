@@ -82,6 +82,7 @@ public class MapControl : MonoBehaviour
                     countTimer = 0;
                     restTime -= VillageMoveTimes[currentTailIndex % 8];
                     levelManager.MoveToVillage(currentTailIndex);
+                    currentTailIndex++;
                     mapPanel.SetActive(false);
                 }
                 else
@@ -113,7 +114,7 @@ public class MapControl : MonoBehaviour
         currentTailIndex %= tailPaths.Length;
         //print($"currentTailIndex = {currentTailIndex} maxPath = {tailPaths.Length}");
         SelectTail(currentTailIndex);
-        currentTailIndex++;
+        
     }
 
     public void CloseDay()

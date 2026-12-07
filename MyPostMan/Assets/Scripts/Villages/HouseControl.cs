@@ -8,6 +8,7 @@ public class HouseControl : MonoBehaviour
     [SerializeField] private GameObject[] bedLinens;
     [SerializeField] private GameObject[] snowRoofs;
 
+    [SerializeField] private GameObject wall;
     [SerializeField] private GameObject roof;
     [SerializeField] private Material[] roofMats;
     [SerializeField] private Material[] wallMats;
@@ -19,10 +20,12 @@ public class HouseControl : MonoBehaviour
     private HouseInfo houseInfo;
     private MeshRenderer fenceMR = null;
     private MeshRenderer roofMR = null;
+    private MeshRenderer wallMR = null;
 
     private void Awake()
     {
-       roofMR = roof.GetComponent<MeshRenderer>();
+        roofMR = roof.GetComponent<MeshRenderer>();
+        wallMR = wall.GetComponent<MeshRenderer>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,8 +78,12 @@ public class HouseControl : MonoBehaviour
 
         doors[0].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 0);
         doors[1].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 1);
+        postBoxControl.SetNumberBox((houseInfo.ParamGateDoorWalls / 100) % 10);
 
         roofMR.materials = new Material[] { roofMats[houseInfo.NumRoofColor + 2] };
+
+        num = houseInfo.ParamGateDoorWalls % 10;
+        if (num > 0) wallMR.materials = new Material[] { wallMats[num - 1] };
     }
 
     public void SetCurrentBedLinen(int num)

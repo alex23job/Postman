@@ -6,7 +6,8 @@ public class VillageControl : MonoBehaviour
 {
     [SerializeField] private GameObject[] housePrefabs;
     [SerializeField] private GameObject[] groundPrefabs;
-
+    [SerializeField] private StorePostControl storeControl;
+ 
     private List<Vector3> posForHouses = new List<Vector3>();
     private List<Vector3> posForGrounds = new List<Vector3>();
     private Village villageInfo;
@@ -107,6 +108,7 @@ public class VillageControl : MonoBehaviour
             houseInfo = villageInfo.GetHouseInfo(i);
             if (houseInfo != null)
             {
+                //print($"i={i} house={houseInfo.ID}");
                 if (houseInfo.NumPrefab < housePrefabs.Length)
                 {
                     if ((houseInfo.NumPosition / 6) == 1) houseRotation = Quaternion.Euler(new Vector3(0, 180f, 0));
@@ -121,6 +123,7 @@ public class VillageControl : MonoBehaviour
                 }
             }
         }
+        storeControl.ViewStoreTitle(villageInfo.StoreName);
         AddFreeGround();
     }
 
@@ -128,7 +131,7 @@ public class VillageControl : MonoBehaviour
     {
         List<int> houseNumberPos = new List<int>();
         houseNumberPos.Add(24); houseNumberPos.Add(25); houseNumberPos.Add(26);
-        houseNumberPos.Add(27); houseNumberPos.Add(28); houseNumberPos.Add(29);
+        houseNumberPos.Add(28); houseNumberPos.Add(29); houseNumberPos.Add(30);
         houseNumberPos.Add(46); houseNumberPos.Add(47); houseNumberPos.Add(48);
         houseNumberPos.Add(50); houseNumberPos.Add(51); houseNumberPos.Add(52);
         houseNumberPos.Add(57); houseNumberPos.Add(58); houseNumberPos.Add(59);

@@ -575,6 +575,7 @@ MonoBehaviour:
   snowRoofs:
   - {fileID: 4814812024431341100}
   - {fileID: 3813879201736828034}
+  wall: {fileID: 2210693588706214150}
   roof: {fileID: 6075786098171225365}
   roofMats:
   - {fileID: 2100000, guid: 9041a590fef9a7646b7198ce7508deae, type: 2}
