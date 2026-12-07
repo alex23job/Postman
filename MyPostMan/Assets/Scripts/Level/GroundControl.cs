@@ -17,7 +17,7 @@ public class GroundControl : MonoBehaviour
         groundMR = ground.GetComponent<MeshRenderer>();
         baseMat = groundMR.materials[0];
         snow.SetActive(false);        
-        water.SetActive(false);
+        if (water != null) water.SetActive(false);
     }
 
     public void SetSnow()
