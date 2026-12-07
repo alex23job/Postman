@@ -41,6 +41,7 @@ public class LevelManager : MonoBehaviour
 
     public void MoveToVillage(int numVillage)
     {
+        levelUI.PlayFone(1);
         currentVillage = numVillage;
         deliveryTime = 0;
         levelUI.ViewTime(0);

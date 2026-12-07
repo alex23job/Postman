@@ -109,6 +109,7 @@ public class GameManager : MonoBehaviour
         GameManager.Instance.currentPlayer.numberBonusDay = data.currentBonusDay;
         GameManager.Instance.currentPlayer.SetAcceptBonusTime(data.bonusTime);
 
+        GameManager.Instance.currentPlayer.isFullScreen = data.isFullScreen;
         GameManager.Instance.currentPlayer.isHintView = data.isHints;
         GameManager.Instance.currentPlayer.isSoundFone = data.isFone;
         GameManager.Instance.currentPlayer.isSoundEffects = data.isEffects;
@@ -157,7 +158,7 @@ public class GameManager : MonoBehaviour
         data.csvQuest = GameManager.Instance.currentPlayer.skils.ToCsvString();
         data.csvRegion = GameManager.Instance.totalRegionInfo;
 
-
+        data.isFullScreen = GameManager.Instance.currentPlayer.isFullScreen;
         data.isHints = GameManager.Instance.currentPlayer.isHintView;
         data.isFone = GameManager.Instance.currentPlayer.isSoundFone;
         data.isEffects = GameManager.Instance.currentPlayer.isSoundEffects;
@@ -220,6 +221,7 @@ public class PlayerInfo
     public int maxPrismScore = 0;
 
     public bool isHintView = true;
+    public bool isFullScreen = true;
     public bool isSoundFone = true;
     public bool isSoundEffects = true;
     public int volumeFone = 50;
@@ -312,6 +314,7 @@ public class SaveData
     public string csvQuest = "";
     public string csvRegion = "";
 
+    public bool isFullScreen;
     public bool isFone;
     public bool isEffects;
     public bool isHints;

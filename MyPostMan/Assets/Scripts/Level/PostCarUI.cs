@@ -45,5 +45,6 @@ public class PostCarUI : MonoBehaviour
         ClosePanel();
         mapPanel.SetActive(true);
         EffectSignals.RaiseSendVillageTime(new Pair(levelManager.CurrentVillage, levelManager.DeliveryTime / 60));
+        EffectSignals.RaisePlaySound(0);
     }
 }

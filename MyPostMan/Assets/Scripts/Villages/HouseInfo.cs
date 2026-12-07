@@ -9,6 +9,10 @@ public class HouseInfo
         HouseInfo info = new HouseInfo();
         info.id = hid;
         info.countWindows = 100 * (rnd.Next(3)) + 10 * (rnd.Next(3)) + (rnd.Next(3));
+        if (info.countWindows == 0)
+        {
+            info.countWindows = (rnd.Next(2) == 0) ? 220 : 1;
+        }
         info.numRoofColor = rnd.Next(9);
         info.numFence = 10 * rnd.Next(7) + rnd.Next(2);
         info.paramGateDoorWalls = 100 * rnd.Next(3) + 10 * rnd.Next(2) + rnd.Next(7);

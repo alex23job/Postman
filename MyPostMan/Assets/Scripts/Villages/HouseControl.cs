@@ -73,7 +73,7 @@ public class HouseControl : MonoBehaviour
             fenceMR = fences[1].GetComponent<MeshRenderer>();
         }
         else fences[1].SetActive(false);
-        num = houseInfo.NumFence / 10;
+        num = (houseInfo.NumFence / 10) % 10;
         if (num > 0) SetFenceMaterial(num);
 
         doors[0].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 0);
