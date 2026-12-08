@@ -1,15 +1,195 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerSkils
 {
+    private int maxModeAdress = 1;
+    private int maxTypeMails = 1;
+    private int prcSpeed = 100;
+    private int maxColor = 0;
+    private int maxWallMat = 0;
+    private int cloth = 22;
+
+    /// <summary>
+    /// цифры [1][2][3][4][5] - 1 - шуба, 2 - валенки, 3 - сапоги, 4 - ботинки, 5 - фуражка => 0 - нет, 1 - есть, 2 - надето
+    /// </summary>
+    public int Cloth { get { return cloth; } }
+    /// <summary>
+    /// 0 - все поля открыты, 1 - название деревни не полностью, 2 - название деревни скрыто, цвет крыши в серых тонах
+    /// </summary>
+    public int MaxModeAdress { get => maxModeAdress; }
+    /// <summary>
+    /// 1 - письма, 2 - +посылки, 3 - +телеграммы, 4 - +срочные письма, 5 - +срочные посылки, 6 - +срочные телеграммы
+    /// </summary>
+    public int MaxTypeMails { get => maxTypeMails; }
+    /// <summary>
+    /// 100 - 150 % для множителя скорости с шагом 5
+    /// </summary>
+    public int PrcSpeed { get => prcSpeed; }
+    /// <summary>
+    /// изученные цвета крыш: 0 - 9 => ни одного - все
+    /// </summary>
+    public int MaxColor { get => maxColor; }
+    /// <summary>
+    /// изученные материалы стен: 0 - 6 => ни одного - все
+    /// </summary>
+    public int MaxWallMat { get => maxWallMat; }
+
     public PlayerSkils() { }
     public PlayerSkils(string csv, char sep = '#')
     {
-
+        string[] ar = csv.Split(sep, System.StringSplitOptions.RemoveEmptyEntries);
+        if (ar.Length >= 6)
+        {
+            if (int.TryParse(ar[0], out int ma)) { maxModeAdress = ma; }
+            if (int.TryParse(ar[1], out int tm)) { maxTypeMails = tm; }
+            if (int.TryParse(ar[2], out int ps)) { prcSpeed = ps; }
+            if (int.TryParse(ar[3], out int mc)) { maxColor = mc; }
+            if (int.TryParse(ar[4], out int mw)) { maxWallMat = mw; }
+            if (int.TryParse(ar[5], out int cl)) { cloth = cl; }
+        }
     }
 
-    public string ToCsvString()
+    public void AddModeAdress()
     {
-        return "";
+        maxModeAdress++;
+        if (maxModeAdress > 2) maxModeAdress = 2;
+    }
+
+    public void AddTypeMails()
+    {
+        maxTypeMails++;
+        if (maxTypeMails > 6) maxTypeMails = 6;
+    }
+
+    public void AddSpeedMult()
+    {
+        prcSpeed += 5;
+        if (prcSpeed > 150) prcSpeed = 150;
+    }
+
+    public void AddRoofColor()
+    {
+        maxColor++;
+        if (maxColor > 9) maxColor = 9;
+    }
+
+    public void AddWallMats()
+    {
+        maxWallMat++;
+        if (maxWallMat > 6) maxWallMat = 6;
+    }
+
+    /// <summary>
+    /// Получение предметов одежды
+    /// </summary>
+    /// <param name="num">1 - сапоги, 2 - валенки, 3 - шуба</param>
+    public void LernCloth(int num)
+    {
+        int nc = 0;
+        switch(num)
+        {
+            case 1:
+                nc = (cloth / 100) % 10;
+                if (nc == 0) cloth += 100;
+                break;
+            case 2:
+                nc = (cloth / 1000) % 10;
+                if (nc == 0) cloth += 1000;
+                break;
+            case 3:
+                nc = (cloth / 10000) % 10;
+                if (nc == 0) cloth += 10000;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Надеть или снять предмет одежды, если он есть
+    /// </summary>
+    /// <param name="num">0 - ботинки, 1 - сапоги, 2 - валенки, 3 - шуба, 4 - фуражка</param>
+    /// <param name="val">true - надеть, false - снять</param>
+    public void ChangeCloth(int num, bool val)
+    {
+        int nc = 0;
+        switch (num)
+        {
+            case 0: //  ботинки
+                nc = (cloth / 10) % 10;
+                cloth = (cloth / 100) * 100 + (val ? 20 : 10) + cloth % 10;
+                break;
+            case 1: //  сапоги
+                nc = (cloth / 100) % 10;
+                if (nc > 0) cloth = (cloth / 1000) * 1000 + (val ? 200 : 100) + cloth % 100;
+                break;
+            case 2: //  валенки
+                nc = (cloth / 1000) % 10;
+                if (nc > 0) cloth = (cloth / 10000) * 10000 + (val ? 2000 : 1000) + cloth % 1000;
+                break;
+            case 3: //  шуба
+                nc = (cloth / 10000) % 10;
+                if (nc > 0) cloth = (cloth / 100000) * 100000 + (val ? 20000 : 10000) + cloth % 10000;
+                break;
+            case 4: //  фуражка
+                cloth = (cloth / 10) * 10 + (val ? 2 : 1);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Надеть или снять предмет одежды, если он есть
+    /// </summary>
+    /// <param name="num">0 - ботинки, 1 - сапоги, 2 - валенки, 3 - шуба, 4 - фуражка</param>
+    /// <returns>0 - нету, 1 - есть и можно надеть, 2 - надето</returns>
+    public int GetClothesStatus(int num)
+    {
+        int nc = 0;
+        switch (num)
+        {
+            case 0: //  ботинки
+                nc = (cloth / 10) % 10;
+                break;
+            case 1: //  сапоги
+                nc = (cloth / 100) % 10;
+                break;
+            case 2: //  валенки
+                nc = (cloth / 1000) % 10;
+                break;
+            case 3: //  шуба
+                nc = (cloth / 10000) % 10;
+                break;
+            case 4: //  фуражка
+                nc = cloth % 10;
+                break;
+        }
+        return nc;
+    }
+
+    /// <summary>
+    /// Получить множитель скорости
+    /// </summary>
+    /// <param name="postBox">true - несёт посылку, false - без посылки</param>
+    /// <returns>множитель к скорости - максимально может быть хуже на 25 пунктов</returns>
+    public float GetSpeedMult(bool postBox)
+    {
+        int res = prcSpeed;
+        int nc = (cloth / 100) % 10;
+        if (nc == 2) res -= 5;  //  сапоги надеты
+        nc = (cloth / 1000) % 10;
+        if (nc == 2) res -= 10; //  валенки надеты
+        nc = (cloth / 10000) % 10;
+        if (nc == 2) res -= 5;  //  шуба надета
+        if (postBox) res -= 10; //  несёт посылку
+        return res / 100f;  //  0.75 - 1.5
+    }
+
+    public string ToCsvString(char sep = '#')
+    {
+        return $"{maxModeAdress}{sep}{maxTypeMails}{sep}{prcSpeed}{sep}{maxColor}{sep}{maxWallMat}{sep}{cloth}{sep}";
+    }
+
+    public override string ToString()
+    {
+        return $"PlayerSkils : maxModeAdress={maxModeAdress}  maxTypeMails={maxTypeMails}  prcSpeed={prcSpeed}  maxColor={maxColor}  maxWallMat={maxWallMat}  cloth={cloth}";
     }
 }

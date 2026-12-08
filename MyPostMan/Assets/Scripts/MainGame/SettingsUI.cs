@@ -14,11 +14,15 @@ public class SettingsUI : MonoBehaviour
 
     private void Start()
     {
+        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+        //Screen.fullScreen = true;
+
         Invoke("SetPlaySounds", 0.5f);
     }
 
     private void SetPlaySounds()
     {
+        GameManager.Instance.currentPlayer.isFullScreen = true;
         if (_playSounds != null)
         {
             _playSounds.SetVolume(GameManager.Instance.currentPlayer.volumeFone);
@@ -42,11 +46,16 @@ public class SettingsUI : MonoBehaviour
     public void ChangeFullScreen()
     {
         GameManager.Instance.currentPlayer.isFullScreen = _togleFullScreen.isOn;
-        if (_togleFullScreen.isOn) Screen.fullScreen = true;
+        if (_togleFullScreen.isOn)
+        {
+            //Screen.fullScreen = true;
+            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+        }
         else
         {
-            Screen.fullScreen = false;
-            Screen.SetResolution(800, 600, false);
+            //Screen.fullScreen = false;
+            //Screen.SetResolution(1280, 720, false);
+            Screen.fullScreenMode = FullScreenMode.Windowed;
         }
     }
     public void ChangeSoundFone()

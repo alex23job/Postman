@@ -1,6 +1,5 @@
 using System;
 using System.Text;
-using UnityEngine;
 
 [Serializable]
 public class MailItemInfo
@@ -8,16 +7,25 @@ public class MailItemInfo
     private int itemID;
     private int houseID;
     private int typeMail;
+    private int modeAdress;
     private string adress;
     private int maxExp = 50;
     private int maxDeliveryCounts = 5;
     private int deliveryCount = 0;
+    private int deliveryHouseID = 0;
+
+    public int ModeAdress { get { return modeAdress; } }
+    public int HouseID { get { return houseID; } }
+    public int TypeMail { get { return typeMail; } }
+    public int DeliveryCount { get { return deliveryCount; } }
+    public int DeliveryHouseID { get { return deliveryHouseID; } }
+    public string Adress { get { return adress; } }
 
     public MailItemInfo() { }
     public MailItemInfo(string csv, char sep = '$')
     {
         string[] ar = csv.Split(sep, StringSplitOptions.RemoveEmptyEntries);
-        if (ar.Length >= 4)
+        if (ar.Length >= 6)
         {
             if (int.TryParse(ar[0], out int id)) { this.itemID = id; }
             if (int.TryParse(ar[1], out int hid)) { this.houseID = hid; }
@@ -27,14 +35,17 @@ public class MailItemInfo
                 InitParam();
             }
             if (int.TryParse(ar[3], out int dc)) { this.deliveryCount = dc; }
+            if (int.TryParse(ar[4], out int ma)) { this.modeAdress = ma; }
+            if (int.TryParse(ar[5], out int da)) { this.deliveryHouseID = da; }
         }
     }
-    public MailItemInfo(int typeItem, int id, string adr, int hid)
+    public MailItemInfo(int typeItem, int id, string adr, int hid, int modeAdr = 0)
     {
         typeMail = typeItem;
         houseID = hid;
         itemID = id;
         adress = adr;
+        modeAdress = modeAdr;
         InitParam();
     }
 
@@ -72,9 +83,10 @@ public class MailItemInfo
         }
     }
 
-    public void SetAdress(string adr)
+    public void SetAdress(string adr, int modeAdr = 0)
     {
         adress = adr;
+        modeAdress = modeAdr;
     }
 
     public int GetExp()
@@ -87,10 +99,16 @@ public class MailItemInfo
         deliveryCount++;
     }
 
+    public void DeliveryMail(int hid)
+    {
+        if (hid == -1) deliveryHouseID = 0;
+        else deliveryHouseID = 100000 + hid;
+    }
+
     public string ToCsvString(char sep = '$')
     {
         StringBuilder sb = new StringBuilder($"{itemID}{sep}{houseID}{sep}");
-        sb.Append($"{typeMail}{sep}{deliveryCount}{sep}");
+        sb.Append($"{typeMail}{sep}{deliveryCount}{sep}{modeAdress}{sep}{deliveryHouseID}{sep}");
         return sb.ToString();
     }
 }

@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector]
     public string totalRegionInfo = string.Empty;
+    public string mailRepositoryInfo = string.Empty;
 
     public static GameManager Instance;
 
@@ -105,6 +106,7 @@ public class GameManager : MonoBehaviour
         if (data.scene == "") GameManager.Instance.currentPlayer.nameOldScene = "1111111111111111111111111111111111111111";
 
         GameManager.Instance.totalRegionInfo = data.csvRegion;
+        GameManager.Instance.mailRepositoryInfo = data.csvMails;
 
         GameManager.Instance.currentPlayer.numberBonusDay = data.currentBonusDay;
         GameManager.Instance.currentPlayer.SetAcceptBonusTime(data.bonusTime);
@@ -156,7 +158,9 @@ public class GameManager : MonoBehaviour
         //data.csvInventory = GameManager.Instance.currentPlayer.inventory.ToCsvString();
         //data.csvQuest = GameManager.Instance.currentPlayer.questStatus;
         data.csvQuest = GameManager.Instance.currentPlayer.skils.ToCsvString();
+
         data.csvRegion = GameManager.Instance.totalRegionInfo;
+        data.csvMails = GameManager.Instance.mailRepositoryInfo;
 
         data.isFullScreen = GameManager.Instance.currentPlayer.isFullScreen;
         data.isHints = GameManager.Instance.currentPlayer.isHintView;
@@ -313,6 +317,7 @@ public class SaveData
     public string csvInventory = "";
     public string csvQuest = "";
     public string csvRegion = "";
+    public string csvMails = "";
 
     public bool isFullScreen;
     public bool isFone;

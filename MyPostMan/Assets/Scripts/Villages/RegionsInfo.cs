@@ -69,4 +69,17 @@ public class RegionsInfo
         if (num >= 0 && num < villages.Count) return villages[num];
         return null;
     }
+
+    public string GetHouseAdress(int hid, int mode)
+    {
+        int numVil = (hid / 1000) % 10;
+        foreach(Village vil in villages)
+        {
+            if (vil.NumVillage == numVil)
+            {
+                return vil.GetHouseAdress(hid, mode);
+            }
+        }
+        return "";
+    }
 }

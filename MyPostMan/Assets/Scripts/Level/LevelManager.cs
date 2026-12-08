@@ -9,6 +9,7 @@ public class LevelManager : MonoBehaviour
     private Village currentVillageInfo = null;
 
     private RegionsInfo regionsInfo = null;
+    private MailRepository totalMails = null;
 
     private int currentVillage = 0;
     private float deliveryTime = 0;
@@ -22,6 +23,12 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         regionsInfo = new RegionsInfo(GameManager.Instance.totalRegionInfo);
+        totalMails = new MailRepository(GameManager.Instance.mailRepositoryInfo);
+        if (totalMails.CountMails == 0)
+        {
+            totalMails.GenerateNewMails(7, 1, 1);
+        }
+        totalMails.UpdateAdresses(regionsInfo);
     }
 
     // Update is called once per frame

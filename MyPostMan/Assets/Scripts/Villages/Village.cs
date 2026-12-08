@@ -52,6 +52,7 @@ public class Village
     public string VillageName { get { return RegionsInfo.GetVillageName(numVillageName); } }
     public int OldWeather { get { return oldWeather; } }
     public int CountHouse {  get { return houses.Count; } }
+    public int NumVillage { get { return numVillageName; } }
 
     //public void SetInfo(string nm_st, string nm_vil)
     //{
@@ -68,6 +69,25 @@ public class Village
     {
         if (num >= 0 && num < houses.Count) return houses[num];
         return null;
+    }
+
+    public string GetHouseAdress(int hid, int mode)
+    {
+        foreach (HouseInfo house in houses)
+        {
+            if (house.ID == hid)
+            {
+                return house.GetAdress(mode);
+            }
+        }
+        return "";
+    }
+
+    public int GetRandomHouseID()
+    {
+        Random rnd = new Random();
+        int num = rnd.Next(0, houses.Count);
+        return houses[num].ID;
     }
 
     public string ToCsvString(char sep='=')
