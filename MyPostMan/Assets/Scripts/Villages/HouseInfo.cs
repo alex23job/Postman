@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 [Serializable]
 public class HouseInfo
@@ -25,6 +26,8 @@ public class HouseInfo
     private int numFence = 0;   //  [1][2] => 1 - color, 2 - type fence
     private int paramGateDoorWalls = 0; //  [1][2][3] => 1 - type msgBox, 2 - type door, 3 - number wall material
 
+    private int modeAdress = 0;
+
 
     /// <summary>
     /// Тысячи - номер деревни,
@@ -32,6 +35,8 @@ public class HouseInfo
     /// Единицы - номер префаба дома (0 - средний, 1 - маленький, 2 - большой)
     /// </summary>
     public int ID { get { return id; } }
+
+    public string Adress { get { return GetAdress(modeAdress); } }
     public int NumPrefab { get { return id % 10; } }
 
     public int NumPosition { get { return (id / 10) % 100; } }
@@ -61,6 +66,41 @@ public class HouseInfo
         this.numRoofColor = numRoofColor;
         this.numFence = numFence;
         this.paramGateDoorWalls = paramGateDoorWalls;
+    }
+
+    public string GetAdress(int mode = 0)
+    {
+        modeAdress = mode;
+        int countWin = (countWindows / 100) % 10 + (countWindows / 10) % 10 + ((countWindows % 10) > 0 ? (countWindows % 10 + 1) : 0);
+        StringBuilder sb = new StringBuilder();
+        if (mode == 0)
+        {
+            sb.Append($"Деревня: {RegionsInfo.GetVillageName(id / 1000)}, ");
+            sb.Append($"Дом : цвет крыши {RegionsInfo.GetRoofColor(numRoofColor)}, ");
+            sb.Append($"{RegionsInfo.GetWallColor(paramGateDoorWalls % 10)}число окон - {countWin}, дверь - {(paramGateDoorWalls / 10 % 10 == 0 ? "прямоугольная" : "округлая")}. ");
+            sb.Append($"{RegionsInfo.GetFenceColor(numFence / 10 % 10)}{(numFence % 10 == 0 ? "без ворот" : "есть ворота")}");
+        }
+        if (mode == 1)
+        {
+            string vilName = string.Empty;
+            int vilID = id / 1000;
+            if (vilID == 0 || vilID == 2) vilName = "~~~~ково";
+            if (vilID == 3 || vilID == 6) vilName = "~~~~ая ~~~~~~";
+            if (vilID == 3 || vilID == 4) vilName = "~~ё~~~~~~ка";
+            if (vilID == 1 || vilID == 5) vilName = "~е~н~~";
+            sb.Append($"Деревня: {vilName}, ");
+            sb.Append($"Дом : цвет крыши {RegionsInfo.GetRoofColor(numRoofColor)}, ");
+            sb.Append($"{RegionsInfo.GetWallColor(paramGateDoorWalls % 10)}число окон - {countWin}, дверь - {(paramGateDoorWalls / 10 % 10 == 0 ? "прямоугольная" : "округлая")}. ");
+            sb.Append($"{RegionsInfo.GetFenceColor(numFence / 10 % 10)}{(numFence % 10 == 0 ? "без ворот" : "есть ворота")}");
+        }
+        if (mode == 2)
+        {
+            sb.Append($"Деревня: ~~~~~~~~~~~~~~~, ");
+            sb.Append($"Дом : цвет крыши {(numRoofColor < 4 ? "светлый" : "тёмный")}, ");
+            sb.Append($"{RegionsInfo.GetWallColor(paramGateDoorWalls % 10)}число окон - {countWin}, дверь - {(paramGateDoorWalls / 10 % 10 == 0 ? "прямоугольная" : "округлая")}. ");
+            sb.Append($"{RegionsInfo.GetFenceColor(numFence / 10 % 10)}{(numFence % 10 == 0 ? "без ворот" : "есть ворота")}");
+        }
+        return sb.ToString();
     }
 
     public string ToCsvString(char sep = '$')

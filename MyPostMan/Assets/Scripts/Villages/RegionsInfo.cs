@@ -7,6 +7,9 @@ public class RegionsInfo
 {
     public static string[] StoreNames = { "Сельпо", "Продмаг", "Продукты", "Продторг", "Апельсин", "Уголок", "Авоська" };
     public static string[] VillageNames = { "Дятьково", "Весна", "Коньково", "Жёлтая горка", "Берёзовка", "Сенной", "Малая пустошь" };
+    public static string[] RoofColors = { "белый", "розовый", "жёлтый", "голубой", "красный", "зелёный", "синий", "сиреневый", "коричневый" };
+    public static string[] WallColors = { "дерево", "бордовый", "жёлтый", "серый", "бежевый", "коричневый", "оранжевый" };
+    public static string[] FenceColors = { "деревянный", "жёлтый", "розовый", "светлозелёный", "голубой", "сиреневый", "светлокоричневый" };
     public static List<Village> villages = new List<Village>();
 
     public static string GenerateRegion()
@@ -26,6 +29,24 @@ public class RegionsInfo
     {
         if (num >= 0 && num < VillageNames.Length) return VillageNames[num];
         return "Деревня";
+    }
+
+    public static string GetRoofColor(int n)
+    {
+        if (n >= 0 && n < RoofColors.Length) return RoofColors[n];
+        return "серый";
+    }
+
+    public static string GetFenceColor(int n)
+    {
+        if (n > 0 && n < FenceColors.Length) return $"{FenceColors[n]} металлический забор, ";
+        return $"{FenceColors[0]} забор, ";
+    }
+
+    public static string GetWallColor(int n)
+    {
+        if (n > 0 && n < WallColors.Length) return $"материал стен - {WallColors[n]} кирпич, ";
+        return $"материал стен - {WallColors[0]}, ";
     }
 
     public RegionsInfo() { }

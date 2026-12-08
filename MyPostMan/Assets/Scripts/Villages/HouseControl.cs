@@ -22,6 +22,9 @@ public class HouseControl : MonoBehaviour
     private MeshRenderer roofMR = null;
     private MeshRenderer wallMR = null;
 
+    public int HouseID { get { return houseInfo.ID; } } 
+    public string Adress { get { return houseInfo.Adress; } }
+
     private void Awake()
     {
         roofMR = roof.GetComponent<MeshRenderer>();
