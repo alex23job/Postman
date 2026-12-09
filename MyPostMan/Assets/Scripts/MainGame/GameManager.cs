@@ -11,8 +11,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private MainUI mm_control;
 
     [HideInInspector]
-    public string totalRegionInfo = string.Empty;
-    public string mailRepositoryInfo = string.Empty;
+    public string totalRegionInfo = "";
+    public string mailRepositoryInfo = "";
 
     public static GameManager Instance;
 
@@ -121,7 +121,7 @@ public class GameManager : MonoBehaviour
 
         //Debug.Log("Game data loaded! Score=" + GameManager.Instance.currentPlayer.totalScore.ToString() + "  Gold=" + GameManager.Instance.currentPlayer.totalGold.ToString());
         //Debug.Log($"Game data loaded! Score={GameManager.Instance.currentPlayer.totalScore}  Gold={GameManager.Instance.currentPlayer.totalGold}  warriorsStr=<{data.csvWarriors}>");
-        Debug.Log($"Game data loaded! MaxLevel={GameManager.Instance.currentPlayer.maxLevel} Score={GameManager.Instance.currentPlayer.totalScore}  Region=<< {GameManager.Instance.totalRegionInfo} >>   Skils={data.csvQuest}");
+        Debug.Log($"Game data loaded! MaxLevel={GameManager.Instance.currentPlayer.maxLevel} Score={GameManager.Instance.currentPlayer.totalScore}  Region=<< {GameManager.Instance.totalRegionInfo} >>  Mails=<< {data.csvMails} >>   Skils={data.csvQuest}");
         //Debug.Log($"Game data loaded! Score={GameManager.Instance.currentPlayer.totalScore} Pos={GameManager.Instance.currentPlayer.oldPosition}");
 
         if (mm_control != null)

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -19,16 +20,20 @@ public class LevelManager : MonoBehaviour
     public int CurrentVillage { get { return currentVillage; } }
     public int DeliveryTime { get { return Mathf.RoundToInt(deliveryTime); } }
 
+    public MailRepository TotalMails { get { return totalMails; } } 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         regionsInfo = new RegionsInfo(GameManager.Instance.totalRegionInfo);
-        totalMails = new MailRepository(GameManager.Instance.mailRepositoryInfo);
+        totalMails = (GameManager.Instance.mailRepositoryInfo == "") ? new MailRepository() : new MailRepository(GameManager.Instance.mailRepositoryInfo);
         if (totalMails.CountMails == 0)
         {
-            totalMails.GenerateNewMails(7, 1, 1);
+            totalMails.GenerateNewMails(7, GameManager.Instance.currentPlayer.skils.MaxModeAdress, GameManager.Instance.currentPlayer.skils.MaxTypeMails, regionsInfo);
+            GameManager.Instance.mailRepositoryInfo = totalMails.ToCsvString();
+            GameManager.Instance.SaveGame();
         }
-        totalMails.UpdateAdresses(regionsInfo);
+        totalMails.UpdateAdresses(regionsInfo);        
     }
 
     // Update is called once per frame

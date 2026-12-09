@@ -8,45 +8,67 @@ public class PlayerSkils
     private int prcSpeed = 100;
     private int maxColor = 0;
     private int maxWallMat = 0;
+    private int bagSlots = 3;
     private int cloth = 22;
 
     /// <summary>
     /// цифры [1][2][3][4][5] - 1 - шуба, 2 - валенки, 3 - сапоги, 4 - ботинки, 5 - фуражка => 0 - нет, 1 - есть, 2 - надето
     /// </summary>
     public int Cloth { get { return cloth; } }
+
     /// <summary>
     /// 0 - все поля открыты, 1 - название деревни не полностью, 2 - название деревни скрыто, цвет крыши в серых тонах
     /// </summary>
     public int MaxModeAdress { get => maxModeAdress; }
+
     /// <summary>
     /// 1 - письма, 2 - +посылки, 3 - +телеграммы, 4 - +срочные письма, 5 - +срочные посылки, 6 - +срочные телеграммы
     /// </summary>
     public int MaxTypeMails { get => maxTypeMails; }
+
     /// <summary>
     /// 100 - 150 % для множителя скорости с шагом 5
     /// </summary>
     public int PrcSpeed { get => prcSpeed; }
+
     /// <summary>
     /// изученные цвета крыш: 0 - 9 => ни одного - все
     /// </summary>
     public int MaxColor { get => maxColor; }
+
     /// <summary>
     /// изученные материалы стен: 0 - 6 => ни одного - все
     /// </summary>
     public int MaxWallMat { get => maxWallMat; }
 
+    /// <summary>
+    /// Максимальное число писем и телеграмм в сумке
+    /// </summary>
+    public int BagSlots { get => bagSlots; }
+
     public PlayerSkils() { }
     public PlayerSkils(string csv, char sep = '#')
     {
         string[] ar = csv.Split(sep, System.StringSplitOptions.RemoveEmptyEntries);
-        if (ar.Length >= 6)
+        if (ar.Length >= 7)
         {
-            if (int.TryParse(ar[0], out int ma)) { maxModeAdress = ma; }
-            if (int.TryParse(ar[1], out int tm)) { maxTypeMails = tm; }
-            if (int.TryParse(ar[2], out int ps)) { prcSpeed = ps; }
-            if (int.TryParse(ar[3], out int mc)) { maxColor = mc; }
-            if (int.TryParse(ar[4], out int mw)) { maxWallMat = mw; }
-            if (int.TryParse(ar[5], out int cl)) { cloth = cl; }
+            if (int.TryParse(ar[0], out int ma)) { maxModeAdress = ma; } else { maxModeAdress = 1; }
+            if (int.TryParse(ar[1], out int tm)) { maxTypeMails = tm; } else { maxTypeMails = 1; }
+            if (int.TryParse(ar[2], out int ps)) { prcSpeed = ps; } else { prcSpeed = 100; }
+            if (int.TryParse(ar[3], out int mc)) { maxColor = mc; } else { maxColor = 0; }
+            if (int.TryParse(ar[4], out int mw)) { maxWallMat = mw; } else { maxWallMat = 0; }
+            if (int.TryParse(ar[5], out int cl)) { cloth = cl; } else { cloth = 22; }
+            if (int.TryParse(ar[6], out int bs)) { bagSlots = bs; } else { bagSlots = 3; }
+        }
+        else
+        {
+            maxModeAdress = 1;
+            maxTypeMails = 1;
+            prcSpeed = 100;
+            maxColor = 0;
+            maxWallMat = 0;
+            bagSlots = 3;
+            cloth = 22;
         }
     }
 
@@ -78,6 +100,12 @@ public class PlayerSkils
     {
         maxWallMat++;
         if (maxWallMat > 6) maxWallMat = 6;
+    }
+
+    public void AddBagSlots()
+    {
+        bagSlots++;
+        if (bagSlots > 6) bagSlots = 6;
     }
 
     /// <summary>
@@ -185,11 +213,11 @@ public class PlayerSkils
 
     public string ToCsvString(char sep = '#')
     {
-        return $"{maxModeAdress}{sep}{maxTypeMails}{sep}{prcSpeed}{sep}{maxColor}{sep}{maxWallMat}{sep}{cloth}{sep}";
+        return $"{maxModeAdress}{sep}{maxTypeMails}{sep}{prcSpeed}{sep}{maxColor}{sep}{maxWallMat}{sep}{cloth}{sep}{bagSlots}{sep}";
     }
 
     public override string ToString()
     {
-        return $"PlayerSkils : maxModeAdress={maxModeAdress}  maxTypeMails={maxTypeMails}  prcSpeed={prcSpeed}  maxColor={maxColor}  maxWallMat={maxWallMat}  cloth={cloth}";
+        return $"PlayerSkils : maxModeAdress={maxModeAdress}  maxTypeMails={maxTypeMails}  prcSpeed={prcSpeed}  maxColor={maxColor}  maxWallMat={maxWallMat}  bagSlots={bagSlots}  cloth={cloth}";
     }
 }

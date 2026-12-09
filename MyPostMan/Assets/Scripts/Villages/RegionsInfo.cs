@@ -82,4 +82,15 @@ public class RegionsInfo
         }
         return "";
     }
+
+    public int GetRndHouseIDFromVillage()
+    {
+        Random rnd = new Random();
+        int numVillage = rnd.Next(villages.Count);
+        if (villages.Count > 0 && numVillage >= 0 && numVillage < villages.Count)
+        {
+            return villages[numVillage].GetRandomHouseID();
+        }
+        return -1;
+    }
 }

@@ -18,6 +18,7 @@ public class MailItemInfo
     public int HouseID { get { return houseID; } }
     public int TypeMail { get { return typeMail; } }
     public int DeliveryCount { get { return deliveryCount; } }
+    public int MaxDeliveryCount { get { return maxDeliveryCounts; } }
     public int DeliveryHouseID { get { return deliveryHouseID; } }
     public string Adress { get { return adress; } }
 
