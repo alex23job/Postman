@@ -38,6 +38,14 @@ public class PostBoxControl : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             selectRect.SetActive(true);
+            PlayerCloth pc = other.gameObject.GetComponent<PlayerCloth>();
+            Transform house = transform.root;
+            HouseControl hc = house.gameObject.GetComponent<HouseControl>();
+            if (hc != null && pc != null)
+            {
+                pc.DeliveryPost(hc.HouseID, this);
+                //SetMsgDelivery(true);
+            }
         }
     }
 
@@ -46,6 +54,8 @@ public class PostBoxControl : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             selectRect.SetActive(false);
+            PlayerCloth pc = other.gameObject.GetComponent<PlayerCloth>();
+            pc.HideBagsPanel();
         }
     }
 }

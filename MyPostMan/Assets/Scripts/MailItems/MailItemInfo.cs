@@ -14,6 +14,7 @@ public class MailItemInfo
     private int deliveryCount = 0;
     private int deliveryHouseID = 0;
 
+    public int MailID { get { return itemID; } }
     public int ModeAdress { get { return modeAdress; } }
     public int HouseID { get { return houseID; } }
     public int TypeMail { get { return typeMail; } }
@@ -104,6 +105,27 @@ public class MailItemInfo
     {
         if (hid == -1) deliveryHouseID = 0;
         else deliveryHouseID = 100000 + hid;
+    }
+
+    /// <summary>
+    /// Изменение статуса письма (хранится в deliveryHouseID) => 0 - в машине (во всей почте)
+    /// 100000 + houseID - отправление доставлено в дом, 200000 - отправление в сумке, 300000 + villageID - отправление в почтовом отделении деревни
+    /// </summary>
+    /// <param name="status">0 - в машину (во всю почту), 2 - в сумку, 3 - в отделение деревни</param>
+    public void ChangeMailStatus(int status, int villageID = 0)
+    {
+        switch(status)
+        {
+            case 0:
+                deliveryHouseID = 0;
+                break;
+            case 2:
+                deliveryHouseID = 200000;
+                break;
+            case 3:
+                deliveryHouseID = 300000 + villageID;
+                break;
+        }
     }
 
     public string ToCsvString(char sep = '$')

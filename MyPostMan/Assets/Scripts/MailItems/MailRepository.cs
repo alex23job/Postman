@@ -10,6 +10,17 @@ public class MailRepository
     private string[] NameMails = { "Письмо", "Посылка", "Телеграмма", "Срочное письмо", "Срочная посылка", "Срочная телеграмма"};
 
     public int CountMails {  get { return mailItems.Count; } }
+    public int CountTotalMails { get { SelectTotalMails(); return totalMails.Count; } }
+    public int CountBagMails { get { SelectBagMails(); return bagMails.Count; } }
+    public int CountVillageMails(int vilID)
+    {
+        SelectVillageMails(vilID);
+        return bagMails.Count;
+    } 
+
+    private List<MailItemInfo> totalMails = new List<MailItemInfo>();
+    private List<MailItemInfo> bagMails = new List<MailItemInfo>();
+    private List<MailItemInfo> villageMails = new List<MailItemInfo>();
 
     public MailRepository() { }
     public MailRepository(string csv, char sep = '=')
@@ -57,6 +68,70 @@ public class MailRepository
     public MailItemInfo GetMailByIndex(int index)
     {
         return mailItems[index];
+    }
+
+    public MailItemInfo GetTotalMailByIndex(int index)
+    {
+        if (totalMails.Count > 0 && index >= 0 && index < totalMails.Count)
+        {
+            return totalMails[index];
+        }
+        return null;
+    }
+
+    public MailItemInfo GetBagMailByIndex(int index)
+    {
+        if (bagMails.Count > 0 && index >= 0 && index < bagMails.Count)
+        {
+            return bagMails[index];
+        }
+        return null;
+    }
+
+    public MailItemInfo GetVillageMailByIndex(int index)
+    {
+        if (villageMails.Count > 0 && index >= 0 && index < villageMails.Count)
+        {
+            return villageMails[index];
+        }
+        return null;
+    }
+
+    public MailItemInfo GetMailByID(int id)
+    {
+        foreach (MailItemInfo mailItem in mailItems)
+        {
+            if (mailItem.MailID == id) return mailItem;
+        }
+        return null;
+    }
+
+    private void SelectTotalMails()
+    {
+        totalMails.Clear();
+        foreach (MailItemInfo mailItem in mailItems)
+        {
+            if (mailItem.DeliveryHouseID == 0) totalMails.Add(mailItem);
+        }
+    }
+
+    private void SelectBagMails()
+    {
+        bagMails.Clear();
+        foreach (MailItemInfo mailItem in mailItems)
+        {
+            if (mailItem.DeliveryHouseID == 200000) bagMails.Add(mailItem);
+        }
+    }
+
+    private void SelectVillageMails(int villageID)
+    {
+        villageMails.Clear();
+        int cmpValue = 300000 + villageID;
+        foreach (MailItemInfo mailItem in mailItems)
+        {
+            if (mailItem.DeliveryHouseID == cmpValue) villageMails.Add(mailItem);
+        }
     }
 
     public void AddMail(MailItemInfo mail)

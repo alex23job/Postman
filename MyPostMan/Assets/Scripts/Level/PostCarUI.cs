@@ -54,11 +54,13 @@ public class PostCarUI : MonoBehaviour
         mapPanel.SetActive(true);
         EffectSignals.RaiseSendVillageTime(new Pair(levelManager.CurrentVillage, levelManager.DeliveryTime / 60));
         EffectSignals.RaisePlaySound(0);
+        GameManager.Instance.SaveGame();
     }
 
     public void OnClickMail()
     {
         mailPanel.SetActive(true);
         mailsUI.SetMails(levelManager.TotalMails);
+        ClosePanel();
     }
 }

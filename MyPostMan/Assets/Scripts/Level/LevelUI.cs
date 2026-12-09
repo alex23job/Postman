@@ -52,6 +52,7 @@ public class LevelUI : MonoBehaviour
 
     public void LoadMenu()
     {
+        GameManager.Instance.SaveGame();
         SceneManager.LoadScene("MainScene");
     }
 }
