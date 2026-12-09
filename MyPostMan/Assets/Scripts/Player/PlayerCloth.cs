@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerCloth : MonoBehaviour
 {
@@ -6,10 +7,35 @@ public class PlayerCloth : MonoBehaviour
     [SerializeField] private GameObject[] mailsMsgs;
     [SerializeField] private LevelManager levelManager;
 
+    [SerializeField] private GameObject clothPanel;
+    [SerializeField] private Toggle toggleCap;
+    [SerializeField] private Toggle toggleSchuba;
+    [SerializeField] private Toggle[] togglesBots;
+
+    [SerializeField] private GameObject cap;
+    [SerializeField] private GameObject schuba;
+    [SerializeField] private GameObject[] bags;
+    [SerializeField] private GameObject[] bots;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Invoke("TranslateMails", 1f);
+        UpdateCloth();
+    }
+
+    private void UpdateCloth()
+    {
+        int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+        cap.SetActive(cloth % 10 == 2);
+        schuba.SetActive((cloth / 10000) % 10 == 2);
+        bags[0].SetActive((cloth / 10000) % 10 != 2);
+        bags[1].SetActive((cloth / 10000) % 10 == 2);
+        bags[2].SetActive((cloth / 10000) % 10 != 2);
+        bags[3].SetActive((cloth / 10000) % 10 == 2);
+        bots[0].SetActive((cloth / 10) % 10 == 2);
+        bots[1].SetActive((cloth / 100) % 10 == 2);
+        bots[2].SetActive((cloth / 1000) % 10 == 2);
     }
 
     private void TranslateMails()
@@ -34,5 +60,67 @@ public class PlayerCloth : MonoBehaviour
         {
             if (mailsBags[i].gameObject.activeSelf) mailsBags[i].HideBagsPanel();
         }
+    }
+
+    public void ViewClothPanel()
+    {
+        clothPanel.SetActive(true);
+        int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+        print($"cloth = {cloth}");
+        toggleCap.isOn = cloth % 10 == 2;
+        toggleSchuba.interactable = ((cloth / 10000) % 10) > 0;
+        toggleSchuba.isOn = ((cloth / 10000) % 10) == 2;
+
+        togglesBots[0].interactable = ((cloth / 100) % 100) > 0;
+        togglesBots[0].isOn = ((cloth / 10) % 10) == 2;
+
+        togglesBots[1].interactable = ((cloth / 100) % 10) > 0;
+        togglesBots[1].isOn = ((cloth / 100) % 10) == 2;
+
+        togglesBots[2].interactable = ((cloth / 1000) % 10) > 0;
+        togglesBots[2].isOn = ((cloth / 1000) % 10) == 2;
+    }
+
+    public void OnCloseClothPanel()
+    {   //  внести изменения 
+
+        clothPanel.SetActive(false);
+    }
+
+    public void OnCapChanged()
+    {
+        cap.SetActive(toggleCap.isOn);
+        GameManager.Instance.currentPlayer.skils.ChangeCloth(4, toggleCap.isOn);
+    }
+    public void OnSchubaChanged()
+    {
+        schuba.SetActive(toggleSchuba.isOn);
+        for (int i = 0; i < 4; i++)
+        {
+            if (i % 2 == 0) bags[i].SetActive(toggleSchuba.isOn == false);
+            else bags[i].SetActive(toggleSchuba.isOn == true);
+        }
+        GameManager.Instance.currentPlayer.skils.ChangeCloth(3, toggleSchuba.isOn);
+    }
+
+    public void OnBotsChanged()
+    {
+        int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+        bots[0].SetActive(togglesBots[0].isOn);
+        GameManager.Instance.currentPlayer.skils.ChangeCloth(0, togglesBots[0].isOn);
+    }
+
+    public void OnSapogChanged()
+    {
+        int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+        bots[1].SetActive(togglesBots[1].isOn);
+        GameManager.Instance.currentPlayer.skils.ChangeCloth(1, togglesBots[1].isOn);
+    }
+
+    public void OnValenChanged()
+    {
+        int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+        bots[2].SetActive(togglesBots[2].isOn);
+        GameManager.Instance.currentPlayer.skils.ChangeCloth(2, togglesBots[2].isOn);
     }
 }
