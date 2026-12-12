@@ -62,11 +62,19 @@ public class PlayerCloth : MonoBehaviour
         }
     }
 
+    public void ViewConverts(int count)
+    {
+        for (int i = 0; i < mailsBags.Length; i++)
+        {
+            if (mailsBags[i].gameObject.activeSelf) mailsBags[i].ViewConverts(count);
+        }
+    }
+
     public void ViewClothPanel()
     {
         clothPanel.SetActive(true);
         int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
-        print($"cloth = {cloth}");
+        //print($"cloth = {cloth}");
         toggleCap.isOn = cloth % 10 == 2;
         toggleSchuba.interactable = ((cloth / 10000) % 10) > 0;
         toggleSchuba.isOn = ((cloth / 10000) % 10) == 2;

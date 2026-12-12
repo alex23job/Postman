@@ -12,6 +12,8 @@ public class MailRepository
     public int CountMails {  get { return mailItems.Count; } }
     public int CountTotalMails { get { SelectTotalMails(); return totalMails.Count; } }
     public int CountBagMails { get { SelectBagMails(); return bagMails.Count; } }
+
+    public int CountDeliveryMails { get { SelectDeliveryMails();return deliveryMails.Count; } }
     public int CountVillageMails(int vilID)
     {
         SelectVillageMails(vilID);
@@ -21,6 +23,7 @@ public class MailRepository
     private List<MailItemInfo> totalMails = new List<MailItemInfo>();
     private List<MailItemInfo> bagMails = new List<MailItemInfo>();
     private List<MailItemInfo> villageMails = new List<MailItemInfo>();
+    private List<MailItemInfo> deliveryMails = new List<MailItemInfo>();
 
     public MailRepository() { }
     public MailRepository(string csv, char sep = '=')
@@ -43,16 +46,23 @@ public class MailRepository
         }
     }
 
-    public void GenerateNewMails(int count, int maxAdrMode, int maxTypeMails, RegionsInfo reg)
+    public void GenerateNewMails(int count, int maxAdrMode, int maxTypeMails, RegionsInfo reg, bool inPostOtdel = false)
     {
-        int i, curMode, curType, houseID;
+        int i, curMode, curType, houseID, villageID;
         Random rnd = new Random();
         for (i = 0; i < count; i++)
         {
             curMode = rnd.Next(maxAdrMode);
             curType = rnd.Next(maxTypeMails);
-            houseID = reg.GetRndHouseIDFromVillage();
-            AddMail(new MailItemInfo(curType, nextID++, "", houseID, curMode));
+            houseID = reg.GetRndHouseIDFromVillage(inPostOtdel ? i : -1);
+            if (inPostOtdel)
+            {   //  генерация отправления для отделения в деревне
+                MailItemInfo mi = new MailItemInfo(curType, nextID++, "", houseID, curMode);
+                villageID = (houseID / 1000) % 10;
+                mi.ChangeMailStatus(3, villageID);
+                AddMail(mi);
+            }
+            else AddMail(new MailItemInfo(curType, nextID++, "", houseID, curMode));
         }
     }
 
@@ -88,6 +98,15 @@ public class MailRepository
         return null;
     }
 
+    public MailItemInfo GetDelliveryMailByIndex(int index)
+    {
+        if (deliveryMails.Count > 0 && index >= 0 && index < deliveryMails.Count)
+        {
+            return deliveryMails[index];
+        }
+        return null;
+    }
+
     public MailItemInfo GetVillageMailByIndex(int index)
     {
         if (villageMails.Count > 0 && index >= 0 && index < villageMails.Count)
@@ -106,6 +125,18 @@ public class MailRepository
         return null;
     }
 
+    public void DeleteMarkeringMails()
+    {
+        for (int i = mailItems.Count; i > 0; i--)
+        {
+            MailItemInfo mi = mailItems[i - 1];
+            if ((mi.DeliveryHouseID / 100000) == 4)
+            {
+                mailItems.RemoveAt(i - 1);
+            }
+        }
+    }
+
     private void SelectTotalMails()
     {
         totalMails.Clear();
@@ -121,6 +152,15 @@ public class MailRepository
         foreach (MailItemInfo mailItem in mailItems)
         {
             if (mailItem.DeliveryHouseID == 200000) bagMails.Add(mailItem);
+        }
+    }
+
+    private void SelectDeliveryMails()
+    {
+        deliveryMails.Clear();
+        foreach(MailItemInfo mailItem in mailItems)
+        {
+            if (mailItem.DeliveryHouseID / 100000 == 1) deliveryMails.Add(mailItem);
         }
     }
 

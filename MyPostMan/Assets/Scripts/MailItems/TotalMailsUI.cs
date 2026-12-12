@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class TotalMailsUI : MonoBehaviour
 {
     [SerializeField] private MailRepository mails;
+    [SerializeField] private PlayerCloth playerCloth;
 
     [SerializeField] private GameObject[] totalItemMails;
     [SerializeField] private GameObject[] bagItemMails;
@@ -101,6 +102,7 @@ public class TotalMailsUI : MonoBehaviour
         btnChangeTotal[1].interactable = currentTotalInd + 2 < countTotalMails;
         btnTotal[0].interactable = countBagMails < GameManager.Instance.currentPlayer.skils.BagSlots;
         btnTotal[1].interactable = countBagMails < GameManager.Instance.currentPlayer.skils.BagSlots;
+        playerCloth.ViewConverts(countBagMails);
     }
 
     private void UpdateBagItems()

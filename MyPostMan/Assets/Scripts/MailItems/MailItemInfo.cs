@@ -101,18 +101,33 @@ public class MailItemInfo
         deliveryCount++;
     }
 
+    public bool CheckPoint()
+    {
+        return deliveryCount == maxDeliveryCounts; 
+    }
+
     public void DeliveryMail(int hid)
     {
         if (hid == -1) deliveryHouseID = 0;
         else deliveryHouseID = 100000 + hid;
     }
 
+    public bool CheckDelivery()
+    {
+        if ((deliveryHouseID % 10000) == houseID)
+        {   //  доставили правильно
+            deliveryHouseID += 300000;  //  400000 + houseID
+            return true;
+        }
+        return false;
+    }
+
     /// <summary>
     /// Изменение статуса письма (хранится в deliveryHouseID) => 0 - в машине (во всей почте)
     /// 100000 + houseID - отправление доставлено в дом, 200000 - отправление в сумке, 300000 + villageID - отправление в почтовом отделении деревни
     /// </summary>
-    /// <param name="status">0 - в машину (во всю почту), 2 - в сумку, 3 - в отделение деревни</param>
-    public void ChangeMailStatus(int status, int villageID = 0)
+    /// <param name="status">0 - в машину (во всю почту), 2 - в сумку, 3 - в отделение деревни, 4 - удаление</param>
+    public void ChangeMailStatus(int status, int villageID = -1)
     {
         switch(status)
         {
@@ -123,7 +138,11 @@ public class MailItemInfo
                 deliveryHouseID = 200000;
                 break;
             case 3:
+                if (villageID == -1) villageID = (deliveryHouseID / 1000) % 10;
                 deliveryHouseID = 300000 + villageID;
+                break;
+            case 4:
+                deliveryHouseID = 400000 + deliveryHouseID % 10000;
                 break;
         }
     }

@@ -83,10 +83,11 @@ public class RegionsInfo
         return "";
     }
 
-    public int GetRndHouseIDFromVillage()
+    public int GetRndHouseIDFromVillage(int numberVillage = -1)
     {
         Random rnd = new Random();
         int numVillage = rnd.Next(villages.Count);
+        if (numberVillage != -1) numVillage = numberVillage;
         if (villages.Count > 0 && numVillage >= 0 && numVillage < villages.Count)
         {
             return villages[numVillage].GetRandomHouseID();

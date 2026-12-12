@@ -24,10 +24,17 @@ public class MainUI : MonoBehaviour
 
     public void NewGame()
     {
-        GameManager.Instance.totalRegionInfo = RegionsInfo.GenerateRegion();
+        GameManager.Instance.currentPlayer.maxLevel = 1;
+        GameManager.Instance.currentPlayer.totalGold = 0;
+        //GameManager.Instance.totalRegionInfo = RegionsInfo.GenerateRegion();
         GameManager.Instance.SaveGame();
-        print(GameManager.Instance.totalRegionInfo);
+        //print(GameManager.Instance.totalRegionInfo);
         SceneManager.LoadScene("LevelScene");
+    }
+
+    public void LevelUps()
+    {
+        SceneManager.LoadScene("SkilsScene");
     }
 
     public void Quit()

@@ -19,8 +19,8 @@ public class BagMails : MonoBehaviour
 
     public void SetMails(MailRepository repository)
     {
-        mails = repository;        
-        
+        mails = repository;
+        ViewConverts(mails.CountBagMails);
     }
 
     public void SetHouseID(int hid, PostBoxControl pbc)
@@ -80,15 +80,36 @@ public class BagMails : MonoBehaviour
             btnChangeBag[0].interactable = currentBagInd > 0;
             btnChangeBag[1].interactable = currentBagInd + 2 < countBagMails;
         }
+
+        for (i = 0; i < converts.Length; i++)
+        {
+            converts[i].SetActive(i < countBagMails);
+        }
+    }
+
+    public void HideBagMails()
+    {
+        for (int i = 0; i < converts.Length; i++) { converts[i].SetActive(false); }
+    }
+
+    public void ViewConverts(int count)
+    {
+        for(int i = 0;i < converts.Length; i++)
+        {
+            converts[i].SetActive(i < count);
+        }
     }
 
     public void OnClickToDelivery(int zn)
     {
+        if (gameObject.activeInHierarchy == false) return;
+
         MailItemInfo mi = mails.GetMailByID(bagMailsID[zn]);
         if (mi != null)
         {
+            //print($"OnClickToDelivery  zn={zn}  mailID={mi.MailID}  houseID={houseID}");
             mi.DeliveryMail(houseID);
-            postBoxControl.SetMsgDelivery(true);
+            if (postBoxControl != null) postBoxControl.SetMsgDelivery(true);
             UpdateBagItems();
         }
     }

@@ -189,9 +189,9 @@ public class PlayerInfo
 {
     public bool isLoaded = false;
     public bool isZastavkaView = false;
-    public int totalScore = 0;
+    public int totalScore = 0;      //  весь опыт
     public int sessionScore = 0;
-    public int currentScore = 0;
+    public int currentScore = 0;    //  опыт завёршенного дня
     public int totalGold = 0;   //  храним состояние открытости дверей: 0 бит - InputDoor, 1 бит - SecretDoorL, 2 бит - SecretDoorR, 3 бит - OutDoor
     public int sessionGold = 0;
     public int maxLevel = 1;
@@ -244,7 +244,7 @@ public class PlayerInfo
         oldPosition = Vector3.zero;
         oldRotation = Vector3.zero;
         skils = new PlayerSkils();
-        totalGold = 50;
+        totalGold = 0;
     }
 
     public static PlayerInfo FirstGame()
@@ -301,6 +301,10 @@ public class PlayerInfo
         return $"{acceptBonusTime.Day:00}:{acceptBonusTime.Month:00}:{acceptBonusTime.Year:0000}";
     }
 
+    public int GetDopPointSkils()
+    {
+        return skils.CheckLevelUp(currentScore, totalScore);
+    }
 }
 
 [Serializable]

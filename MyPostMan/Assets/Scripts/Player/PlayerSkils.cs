@@ -7,9 +7,14 @@ public class PlayerSkils
     private int maxTypeMails = 1;
     private int prcSpeed = 100;
     private int maxColor = 0;
-    private int maxWallMat = 0;
+    private int maxWallMat = 1;
     private int bagSlots = 3;
     private int cloth = 22;
+
+    /// <summary>
+    /// Шкала набираемого опыта для 1 - 20
+    /// </summary>
+    private int[] ScaleExp = { 0, 100, 200, 300, 500, 800, 1200, 1800, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 14000};
 
     /// <summary>
     /// цифры [1][2][3][4][5] - 1 - шуба, 2 - валенки, 3 - сапоги, 4 - ботинки, 5 - фуражка => 0 - нет, 1 - есть, 2 - надето
@@ -37,7 +42,7 @@ public class PlayerSkils
     public int MaxColor { get => maxColor; }
 
     /// <summary>
-    /// изученные материалы стен: 0 - 6 => ни одного - все
+    /// изученные материалы стен: 1 - 7 => один (дерево) - все (дерево + кирпичи разных цветов)
     /// </summary>
     public int MaxWallMat { get => maxWallMat; }
 
@@ -99,7 +104,7 @@ public class PlayerSkils
     public void AddWallMats()
     {
         maxWallMat++;
-        if (maxWallMat > 6) maxWallMat = 6;
+        if (maxWallMat > 7) maxWallMat = 7;
     }
 
     public void AddBagSlots()
@@ -209,6 +214,44 @@ public class PlayerSkils
         if (nc == 2) res -= 5;  //  шуба надета
         if (postBox) res -= 10; //  несёт посылку
         return res / 100f;  //  0.75 - 1.5
+    }
+
+    public bool CheckMaximumSkils(int numSkils)
+    {
+        switch(numSkils)
+        {
+            case 0: return (prcSpeed < 150);
+            case 1: return (bagSlots < 6);
+            case 2: return (maxColor < 9);
+            case 3: return (maxWallMat < 7);
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Проверка повышения уровня
+    /// </summary>
+    /// <param name="dayExp">опыт сегодня</param>
+    /// <param name="totalExp">опыт весь</param>
+    /// <returns>полученные очки навыков</returns>
+    public int CheckLevelUp(int dayExp, int totalExp)
+    {
+        int i, oldLev = 0, upLev = 0;
+        for (i = 0; i < ScaleExp.Length; i++)
+        {
+            if (totalExp >= ScaleExp[i]) oldLev = i;
+            if (totalExp + dayExp >= ScaleExp[i]) upLev = i;
+        }
+        return upLev - oldLev;
+    }
+
+    public int GetExpLevel(int exp)
+    {
+        for (int i = 0; i < ScaleExp.Length; i++)
+        {
+            if (exp >= ScaleExp[i]) return i + 1;
+        }
+        return 0;
     }
 
     public string ToCsvString(char sep = '#')

@@ -6,6 +6,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private LevelUI levelUI;
     [SerializeField] private PlayerMovement player;
     [SerializeField] private VillageControl villageControl;
+    [SerializeField] private PostStage postStage;
+    [SerializeField] private EndDayUI endDayUI;
 
     private Village currentVillageInfo = null;
 
@@ -55,6 +57,7 @@ public class LevelManager : MonoBehaviour
     {
         levelUI.PlayFone(1);
         currentVillage = numVillage;
+        postStage.SetMails(totalMails);
         deliveryTime = 0;
         levelUI.ViewTime(0);
         player.ResetVillagePos();
@@ -71,5 +74,16 @@ public class LevelManager : MonoBehaviour
         isDelivery = false;
     }
 
+    public void ViewReport(StatMails stat, int countAtemptDelivery)
+    {
+        int dopPoints = GameManager.Instance.currentPlayer.GetDopPointSkils();
+        GameManager.Instance.currentPlayer.totalGold += dopPoints;
+        endDayUI.ViewReport(stat, countAtemptDelivery, dopPoints, GameManager.Instance.currentPlayer.totalGold);
 
+        totalMails.GenerateNewMails(7, GameManager.Instance.currentPlayer.skils.MaxModeAdress, GameManager.Instance.currentPlayer.skils.MaxTypeMails, regionsInfo, true);
+
+        //  Пока для Debug (без перезагрузки всё итак обновляется)
+        //GameManager.Instance.mailRepositoryInfo = totalMails.ToCsvString();
+        //GameManager.Instance.SaveGame();
+    }
 }

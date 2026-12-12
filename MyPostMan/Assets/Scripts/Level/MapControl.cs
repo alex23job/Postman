@@ -8,7 +8,9 @@ public class MapControl : MonoBehaviour
     [SerializeField] private GameObject mapPanel;
     [SerializeField] private TailPath[] tailPaths;
     [SerializeField] private RectTransform postCar;
+    [SerializeField] private Text txtDay;
     [SerializeField] private Text txtTime;
+    [SerializeField] private Button btnMarshrut;
 
     private TailPath currentTailPath = null;
     private int currentTailIndex = 0;
@@ -45,7 +47,7 @@ public class MapControl : MonoBehaviour
         }
         else
         {
-
+            UpdateTextMarshrut("Ехать по маршруту");
         }
         ViewTime(restTime);
     }
@@ -55,6 +57,7 @@ public class MapControl : MonoBehaviour
     {
         startPos = postCar.position;
         canvasSize = new Vector2(Screen.width, Screen.height);
+        ViewDay();
         ViewTime(restTime);
     }
 
@@ -73,7 +76,9 @@ public class MapControl : MonoBehaviour
                 {
                     countTimer = 0;
                     restTime = 0;
+                    isMoving = false;
                     CloseDay();
+                    return;
                 }
                 countTimer++;
                 if (countTimer > maxTimer)
@@ -84,6 +89,10 @@ public class MapControl : MonoBehaviour
                     levelManager.MoveToVillage(currentTailIndex);
                     currentTailIndex++;
                     mapPanel.SetActive(false);
+                    if (currentTailIndex == tailPaths.Length)
+                    {   //  приехали в город - это конец дня? (пока без повторного объезда)
+                        CloseDay();
+                    }
                 }
                 else
                 {
@@ -109,6 +118,11 @@ public class MapControl : MonoBehaviour
         txtTime.text = $"{(minute / 60):D02}:{(minute % 60):D02}";
     }
 
+    public void ViewDay()
+    {
+        txtDay.text = $"День {GameManager.Instance.currentPlayer.maxLevel}";
+    }
+
     public void BeginMarshrut()
     {
         currentTailIndex %= tailPaths.Length;
@@ -119,7 +133,48 @@ public class MapControl : MonoBehaviour
 
     public void CloseDay()
     {
+        UpdateTextMarshrut("Начать маршрут");
+        currentTailIndex = 0;
+        restTime = 480;
+        ViewTime(restTime);
+        countTimer = 0;
+        int i, exp = 0, countSuccesMails = 0, countDeliveryMails = levelManager.TotalMails.CountDeliveryMails;
+        StatMails stat = new StatMails();
+        MailItemInfo mi = null;
+        for (i = 0; i < countDeliveryMails; i++)
+        {
+            mi = levelManager.TotalMails.GetDelliveryMailByIndex(i);
+            if (mi != null)
+            {
+                if (mi.CheckDelivery())
+                {
+                    exp += mi.GetExp();
+                    stat.AddMail(mi.TypeMail);
+                    mi.ChangeMailStatus(4);
+                }
+                else
+                {
+                    mi.DeliveryAdd();
+                    mi.ChangeMailStatus(3);
+                    if (mi.CheckPoint())
+                    {
+                        stat.AddPoints();
+                        mi.ChangeMailStatus(4);
+                    }
+                }
+            }
+        }
+        countSuccesMails = stat.CountAllMails;
+        if (countSuccesMails > 0 || stat.CountPoints > 0) levelManager.TotalMails.DeleteMarkeringMails();
+        GameManager.Instance.currentPlayer.currentScore = exp;
+        levelManager.ViewReport(stat, countDeliveryMails);
+        ViewDay();
+    }
 
+    private void UpdateTextMarshrut(string txt)
+    {
+        Text text = btnMarshrut.GetComponentInChildren<Text>();
+        if (text != null ) text.text = txt;
     }
 
     public void SelectTail(int numTail = 0)
@@ -135,6 +190,68 @@ public class MapControl : MonoBehaviour
             isMoving = true;
             //print($"TailPath = {currentTailPath}    startPos = {startPos}");
         }
+    }
+}
+
+[Serializable]
+public class StatMails
+{
+    private int countMessages;
+    private int countBoxes;
+    private int countTlg;
+    private int countFastMessages;
+    private int countFastBoxes;
+    private int countFastTlg;
+
+    private int countPoints;
+
+    public int CountPoints { get { return countPoints; } }
+    public int CountAllMails { get { return countMessages + countBoxes + countTlg + countFastMessages + countFastBoxes + countFastTlg; } }
+    public int CountMessages { get { return countMessages; } }
+    public int CountBoxes { get { return countBoxes; } }
+    public int CountTlg { get { return countTlg; } }
+    public int CountFastMessages { get { return countFastMessages; } }
+    public int CountFastBoxes { get { return countFastBoxes; } }
+    public int CountFastTlg { get { return countFastTlg; } }
+
+    public StatMails() 
+    {
+        countMessages = 0;
+        countBoxes = 0;
+        countTlg = 0;
+        countFastMessages = 0;
+        countFastBoxes = 0;
+        countFastTlg = 0;
+    }
+
+    public void AddMail(int typeMail)
+    {
+        switch(typeMail)
+        {
+            case 0:
+                countMessages++;
+                break;
+            case 1:
+                countTlg++;
+                break;
+            case 2:
+                countTlg++;
+                break;
+            case 3:
+                countFastMessages++;
+                break;
+            case 4:
+                countFastBoxes++;
+                break;
+            case 5:
+                countFastTlg++;
+                break;
+        }
+    }
+
+    public void AddPoints()
+    {
+        countPoints++;
     }
 }
 
