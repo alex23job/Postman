@@ -7,7 +7,7 @@ public class PlayerSkils
     private int maxTypeMails = 1;
     private int prcSpeed = 100;
     private int maxColor = 0;
-    private int maxWallMat = 1;
+    private int maxWallMat = 17;
     private int bagSlots = 3;
     private int cloth = 22;
 
@@ -37,7 +37,7 @@ public class PlayerSkils
     public int PrcSpeed { get => prcSpeed; }
 
     /// <summary>
-    /// изученные цвета крыш: 0 - 9 => ни одного - все
+    /// изученные цвета крыш: 0 - 9 => ни одного - все : 0 - 3 бит - кол-во цветов, 4 - 12 бит - значения изученных цветов в 1 
     /// </summary>
     public int MaxColor { get => maxColor; }
 
@@ -61,7 +61,7 @@ public class PlayerSkils
             if (int.TryParse(ar[1], out int tm)) { maxTypeMails = tm; } else { maxTypeMails = 1; }
             if (int.TryParse(ar[2], out int ps)) { prcSpeed = ps; } else { prcSpeed = 100; }
             if (int.TryParse(ar[3], out int mc)) { maxColor = mc; } else { maxColor = 0; }
-            if (int.TryParse(ar[4], out int mw)) { maxWallMat = mw; } else { maxWallMat = 0; }
+            if (int.TryParse(ar[4], out int mw)) { maxWallMat = mw; } else { maxWallMat = 17; }
             if (int.TryParse(ar[5], out int cl)) { cloth = cl; } else { cloth = 22; }
             if (int.TryParse(ar[6], out int bs)) { bagSlots = bs; } else { bagSlots = 3; }
         }
@@ -71,7 +71,7 @@ public class PlayerSkils
             maxTypeMails = 1;
             prcSpeed = 100;
             maxColor = 0;
-            maxWallMat = 0;
+            maxWallMat = 17;
             bagSlots = 3;
             cloth = 22;
         }
@@ -95,16 +95,29 @@ public class PlayerSkils
         if (prcSpeed > 150) prcSpeed = 150;
     }
 
-    public void AddRoofColor()
+    public void AddRoofColor(int numColor)
     {
-        maxColor++;
-        if (maxColor > 9) maxColor = 9;
+        int countColor = maxColor & 0xf;
+        int lernColor = maxColor & 0xfffff0;
+        countColor++;
+        if (countColor > 9) countColor = 9;
+        lernColor |= 1 << (numColor + 4);
+
+        maxColor = lernColor + countColor;
+        // Debug.Log($"maxColor={maxColor}({maxColor:X08})   count={countColor}  lern={lernColor}({lernColor:X08})");
     }
 
-    public void AddWallMats()
+    public void AddWallMats(int numColor)
     {
-        maxWallMat++;
-        if (maxWallMat > 7) maxWallMat = 7;
+        int countColor = maxWallMat & 0xf;
+        int lernColor = maxWallMat & 0xfffff0;
+        countColor++;
+        if (countColor > 7) countColor = 7;
+        lernColor |= 1 << (numColor + 4);
+
+        maxWallMat = lernColor + countColor;
+        //maxWallMat++;
+        //if (maxWallMat > 7) maxWallMat = 7;
     }
 
     public void AddBagSlots()
@@ -222,8 +235,8 @@ public class PlayerSkils
         {
             case 0: return (prcSpeed < 150);
             case 1: return (bagSlots < 6);
-            case 2: return (maxColor < 9);
-            case 3: return (maxWallMat < 7);
+            case 2: return ((maxColor & 0xf) < 9);
+            case 3: return ((maxWallMat & 0xf) < 7);
         }
         return false;
     }
@@ -261,6 +274,6 @@ public class PlayerSkils
 
     public override string ToString()
     {
-        return $"PlayerSkils : maxModeAdress={maxModeAdress}  maxTypeMails={maxTypeMails}  prcSpeed={prcSpeed}  maxColor={maxColor}  maxWallMat={maxWallMat}  bagSlots={bagSlots}  cloth={cloth}";
+        return $"PlayerSkils : maxModeAdress={maxModeAdress}  maxTypeMails={maxTypeMails}  prcSpeed={prcSpeed}  maxColor={maxColor:X06}  maxWallMat={maxWallMat:X06}  bagSlots={bagSlots}  cloth={cloth}";
     }
 }
