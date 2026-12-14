@@ -83,10 +83,36 @@ public class HouseControl : MonoBehaviour
         doors[1].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 1);
         postBoxControl.SetNumberBox((houseInfo.ParamGateDoorWalls / 100) % 10);
 
-        roofMR.materials = new Material[] { roofMats[houseInfo.NumRoofColor + 2] };
+        int expLevel = GameManager.Instance.currentPlayer.skils.GetExpLevel(GameManager.Instance.currentPlayer.totalScore);
 
-        num = houseInfo.ParamGateDoorWalls % 10;
-        if (num > 0) wallMR.materials = new Material[] { wallMats[num - 1] };
+        if (expLevel < 4)
+        {
+            roofMR.materials = new Material[] { roofMats[houseInfo.NumRoofColor + 2] };
+
+            num = houseInfo.ParamGateDoorWalls % 10;
+            if (num > 0) wallMR.materials = new Material[] { wallMats[num - 1] };
+        }
+        else
+        {
+            if (GameManager.Instance.currentPlayer.skils.CheckLernRoofColor(houseInfo.NumRoofColor))
+            {
+                roofMR.materials = new Material[] { roofMats[houseInfo.NumRoofColor + 2] };
+            }
+            else
+            {
+                roofMR.materials = new Material[] { roofMats[houseInfo.NumRoofColor > 3 ? 1 : 0] };
+            }
+
+            num = houseInfo.ParamGateDoorWalls % 10;
+            if (num > 0)
+            {
+                if (GameManager.Instance.currentPlayer.skils.CheckLernWallMats(num))
+                {
+                    wallMR.materials = new Material[] { wallMats[num - 1] };
+                }
+                else wallMR.materials = new Material[] { wallMats[2] }; //  серый кирпич
+            }
+        }
     }
 
     public void SetCurrentBedLinen(int num)

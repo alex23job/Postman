@@ -9,11 +9,15 @@ public class SkilsUI : MonoBehaviour
     [SerializeField] private GameObject[] items;
 
     [SerializeField] private Text txtColor;
+    [SerializeField] private Text txtWallMat;
     [SerializeField] private GameObject infoPanel;
     [SerializeField] private Text txtInfo;
 
     [SerializeField] private PlaySounds _fone;
     [SerializeField] private PlaySounds _effects;
+
+    private int atemptColor = 2;
+    private int atemptWallMat = 2;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -66,7 +70,10 @@ public class SkilsUI : MonoBehaviour
             if (i < 2) btnConfirm.interactable = GameManager.Instance.currentPlayer.skils.CheckMaximumSkils(i) && (freePoints > 0);
             else
             {
-
+                bool isAtempt = true;
+                if (i == 2 && atemptColor <= 0) isAtempt = false;
+                if (i == 3 && atemptWallMat <= 0) isAtempt = false;
+                btnConfirm.interactable = GameManager.Instance.currentPlayer.skils.CheckMaximumSkils(i) && (isAtempt);
             }
         }
     }
@@ -85,6 +92,21 @@ public class SkilsUI : MonoBehaviour
             GameManager.Instance.currentPlayer.totalGold--;
             UpdateSkilsPanel();
         }
+    }
+
+    public void SkilsLern(int numSkils)
+    {
+        if (numSkils == 3)
+        {
+            atemptColor--; 
+            if (atemptColor < 0) atemptColor = 0;
+        }
+        if (numSkils == 4)
+        {
+            atemptWallMat--;
+            if (atemptWallMat < 0) atemptWallMat = 0;
+        }
+        UpdateSkilsPanel();
     }
 
     public void LoadLevel()
@@ -107,6 +129,13 @@ public class SkilsUI : MonoBehaviour
     {
         if (second < 0) second = 0;
         txtColor.text = $"{(second / 60):D02}:{(second % 60):D02} {count}";
+    }
+
+    public void ViewWallMat(int second, int count, int countMax, bool viewCount = true)
+    {
+        if (second < 0) second = 0;
+        string strCount = viewCount ? $"{count}({countMax})" : "";
+        txtWallMat.text = $"{(second / 60):D02}:{(second % 60):D02} {strCount}";
     }
 
     public void ViewInfo(string txt, Color colText, Color colFone, float timeHide)

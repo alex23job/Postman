@@ -73,14 +73,14 @@ public class HouseInfo
         modeAdress = mode;
         int countWin = (countWindows / 100) % 10 + (countWindows / 10) % 10 + ((countWindows % 10) > 0 ? (countWindows % 10 + 1) : 0);
         StringBuilder sb = new StringBuilder();
-        if (mode == 0)
+        if (mode < 2)
         {
             sb.Append($"Деревня: {RegionsInfo.GetVillageName(id / 1000)}, ");
             sb.Append($"Дом : цвет крыши {RegionsInfo.GetRoofColor(numRoofColor)}, ");
             sb.Append($"{RegionsInfo.GetWallColor(paramGateDoorWalls % 10)}число окон - {countWin}, дверь - {(paramGateDoorWalls / 10 % 10 == 0 ? "прямоугольная" : "округлая")}. ");
             sb.Append($"{RegionsInfo.GetFenceColor(numFence / 10 % 10)}{(numFence % 10 == 0 ? "без ворот" : "есть ворота")}");
         }
-        if (mode == 1)
+        if (mode == 2)
         {
             string vilName = string.Empty;
             int vilID = id / 1000;
@@ -93,7 +93,7 @@ public class HouseInfo
             sb.Append($"{RegionsInfo.GetWallColor(paramGateDoorWalls % 10)}число окон - {countWin}, дверь - {(paramGateDoorWalls / 10 % 10 == 0 ? "прямоугольная" : "округлая")}. ");
             sb.Append($"{RegionsInfo.GetFenceColor(numFence / 10 % 10)}{(numFence % 10 == 0 ? "без ворот" : "есть ворота")}");
         }
-        if (mode == 2)
+        if (mode == 3)
         {
             sb.Append($"Деревня: ~~~~~~~~~~~~~~~, ");
             sb.Append($"Дом : цвет крыши {(numRoofColor < 4 ? "светлый" : "тёмный")}, ");

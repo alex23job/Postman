@@ -40,6 +40,7 @@ public class EndDayUI : MonoBehaviour
         txtFastBox.text = $"Посылки срочные : {stat.CountFastBoxes}";
         txtFastTlg.text = $"Телеграммы срочные : {stat.CountFastTlg}";
         txtPoints.text = $"Набрано штрафных очков : {stat.CountPoints}";
+        GameManager.Instance.currentPlayer.numberBonusDay += stat.CountPoints;
 
 
         GameManager.Instance.currentPlayer.maxLevel++;
@@ -48,7 +49,10 @@ public class EndDayUI : MonoBehaviour
 
     public void NextDay()
     {
+        int expLevel = GameManager.Instance.currentPlayer.skils.GetExpLevel(GameManager.Instance.currentPlayer.totalScore);
+        int strafPoints = GameManager.Instance.currentPlayer.numberBonusDay;
         endDayPanel.SetActive(false);
+        if (expLevel >= 20 || strafPoints >= 10) SceneManager.LoadScene("MainScene");
     }
 
     public void LernSkils()

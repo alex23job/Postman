@@ -24,6 +24,22 @@ public class SuportControl : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            PlayerMovement playerMovement = other.gameObject.GetComponent<PlayerMovement>();
+            if (playerMovement != null)
+            {
+                if (playerMovement.IsPostBox)
+                {
+                    PlayerCloth pc = other.gameObject.GetComponent<PlayerCloth>();
+                    Transform house = transform.root;
+                    HouseControl hc = house.gameObject.GetComponent<HouseControl>();
+                    if (hc != null && pc != null)
+                    {
+                        pc.DeliveryBox(hc.HouseID, this, playerMovement);
+                        //SetMsgDelivery(true);
+                    }
+
+                }
+            }
             selectRect.SetActive(true);
         }
     }
@@ -33,6 +49,8 @@ public class SuportControl : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             selectRect.SetActive(false);
+            PlayerCloth pc = other.gameObject.GetComponent<PlayerCloth>();
+            pc.HideBagsPanel();
         }
     }
 }

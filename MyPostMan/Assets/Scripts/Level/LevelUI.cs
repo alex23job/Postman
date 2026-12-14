@@ -7,6 +7,10 @@ public class LevelUI : MonoBehaviour
     [SerializeField] private PlaySounds _fone;
 
     [SerializeField] private Text txtTime;
+    [SerializeField] private Text txtVillageTitle;
+
+    [SerializeField] private GameObject hintPanel;
+    [SerializeField] private Text txtHint;
 
     private void OnEnable()
     {
@@ -42,6 +46,23 @@ public class LevelUI : MonoBehaviour
     public void ViewTime(int minute)
     {
         txtTime.text = $"{(minute / 60):D02}:{(minute % 60):D02}";
+    }
+
+    public void ViewVillageTitle(string name)
+    {
+        txtVillageTitle.text = $"í.ï. {name}";
+    }
+
+    public void ViewHint(string hint)
+    {
+        hintPanel.SetActive(true);
+        txtHint.text = hint;
+        Invoke("HideHint", 5f);
+    }
+
+    public void HideHint()
+    {
+        hintPanel.SetActive(false);
     }
 
     public void PlayFone(int numClip)

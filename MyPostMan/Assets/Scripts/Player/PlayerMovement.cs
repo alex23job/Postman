@@ -22,12 +22,17 @@ public class PlayerMovement : MonoBehaviour
     [Header("Colliders")]
     [SerializeField] private CapsuleCollider standCollider;
 
+    [SerializeField] private GameObject postBox;
+    private bool isPostBox = false;
+
     private Rigidbody rb;
     private Animator animator;
     private Vector2 inputVector;
     private bool isGrounded;
     private float multSpeed = 1f;
     private Vector3 villagePos;
+
+    public bool IsPostBox {  get { return isPostBox; } }
 
     private void Awake()
     {
@@ -73,6 +78,14 @@ public class PlayerMovement : MonoBehaviour
     public void SetMultSpeed(float mult)
     {
         multSpeed = mult;
+    }
+
+    public void SetPostBox(bool isBox)
+    {
+        isPostBox = isBox;
+        postBox.SetActive(isBox);
+        animator.SetBool("IsBox", isPostBox);
+
     }
     private void HandleInput()
     {

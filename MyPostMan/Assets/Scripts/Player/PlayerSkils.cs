@@ -80,7 +80,7 @@ public class PlayerSkils
     public void AddModeAdress()
     {
         maxModeAdress++;
-        if (maxModeAdress > 2) maxModeAdress = 2;
+        if (maxModeAdress > 3) maxModeAdress = 3;
     }
 
     public void AddTypeMails()
@@ -107,6 +107,17 @@ public class PlayerSkils
         // Debug.Log($"maxColor={maxColor}({maxColor:X08})   count={countColor}  lern={lernColor}({lernColor:X08})");
     }
 
+    public bool CheckLernRoofColor(int numColor)
+    {
+        int countColor = maxColor & 0xf;
+        int lernColor = maxColor & 0xfffff0;
+        if (countColor > 0)
+        {
+            if ((lernColor & (1 << (numColor + 4))) > 0) return true;
+        }
+        return false;
+    }
+
     public void AddWallMats(int numColor)
     {
         int countColor = maxWallMat & 0xf;
@@ -116,8 +127,20 @@ public class PlayerSkils
         lernColor |= 1 << (numColor + 4);
 
         maxWallMat = lernColor + countColor;
+        Debug.Log($"maxWallMat={maxWallMat}({maxWallMat:X08})   count={countColor}  lern={lernColor}({lernColor:X08})");
         //maxWallMat++;
         //if (maxWallMat > 7) maxWallMat = 7;
+    }
+
+    public bool CheckLernWallMats(int numColor)
+    {
+        int countColor = maxWallMat & 0xf;
+        int lernColor = maxWallMat & 0xfffff0;
+        if (countColor > 0)
+        {
+            if ((lernColor & (1 << (numColor + 4))) > 0) return true;
+        }
+        return false;
     }
 
     public void AddBagSlots()
@@ -229,6 +252,11 @@ public class PlayerSkils
         return res / 100f;  //  0.75 - 1.5
     }
 
+    /// <summary>
+    /// ѕроверка изученности конкретного навыка
+    /// </summary>
+    /// <param name="numSkils"></param>
+    /// <returns></returns>
     public bool CheckMaximumSkils(int numSkils)
     {
         switch(numSkils)
@@ -260,11 +288,12 @@ public class PlayerSkils
 
     public int GetExpLevel(int exp)
     {
-        for (int i = 0; i < ScaleExp.Length; i++)
+        int i, maxLvl = 0;
+        for (i = 0; i < ScaleExp.Length; i++)
         {
-            if (exp >= ScaleExp[i]) return i + 1;
+            if (exp >= ScaleExp[i] && i > maxLvl) maxLvl = i;
         }
-        return 0;
+        return maxLvl + 1;
     }
 
     public string ToCsvString(char sep = '#')

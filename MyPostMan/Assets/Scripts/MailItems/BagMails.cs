@@ -16,6 +16,8 @@ public class BagMails : MonoBehaviour
     private int houseID = -1;
 
     private PostBoxControl postBoxControl = null;
+    private SuportControl suportControl = null;
+    private PlayerMovement playerMovement = null;
 
     public void SetMails(MailRepository repository)
     {
@@ -31,10 +33,21 @@ public class BagMails : MonoBehaviour
         UpdateBagItems();
     }
 
+    public void SetHouseID(int hid, SuportControl pbc, PlayerMovement pm)
+    {
+        houseID = hid;
+        suportControl = pbc;
+        playerMovement = pm;
+        bagsPanel.SetActive(true);
+        UpdateBagItems();
+    }
+
     public void HideBagsPanel()
     {
         bagsPanel.SetActive(false);
         postBoxControl = null;
+        suportControl = null;
+        playerMovement = null;
     }
 
     public void OnClickBagPrev()
@@ -108,8 +121,17 @@ public class BagMails : MonoBehaviour
         if (mi != null)
         {
             //print($"OnClickToDelivery  zn={zn}  mailID={mi.MailID}  houseID={houseID}");
-            mi.DeliveryMail(houseID);
-            if (postBoxControl != null) postBoxControl.SetMsgDelivery(true);
+            if (suportControl != null)
+            {
+                mi.DeliveryMail(houseID);
+                suportControl.SetBoxDelivery(true);
+                if (playerMovement != null) playerMovement.SetPostBox(false);
+            }
+            else
+            {
+                mi.DeliveryMail(houseID);
+                if (postBoxControl != null) postBoxControl.SetMsgDelivery(true);
+            }
             UpdateBagItems();
         }
     }

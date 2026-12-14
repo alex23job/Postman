@@ -86,7 +86,7 @@ public class MapControl : MonoBehaviour
                     isMoving = false;
                     countTimer = 0;
                     restTime -= VillageMoveTimes[currentTailIndex % 8];
-                    levelManager.MoveToVillage(currentTailIndex);
+                    levelManager.MoveToVillage(currentTailIndex, restTime);
                     currentTailIndex++;
                     mapPanel.SetActive(false);
                     if (currentTailIndex == tailPaths.Length)
@@ -232,7 +232,7 @@ public class StatMails
                 countMessages++;
                 break;
             case 1:
-                countTlg++;
+                countBoxes++;
                 break;
             case 2:
                 countTlg++;

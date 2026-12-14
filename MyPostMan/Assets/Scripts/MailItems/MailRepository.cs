@@ -17,7 +17,7 @@ public class MailRepository
     public int CountVillageMails(int vilID)
     {
         SelectVillageMails(vilID);
-        return bagMails.Count;
+        return villageMails.Count;
     } 
 
     private List<MailItemInfo> totalMails = new List<MailItemInfo>();
@@ -54,13 +54,15 @@ public class MailRepository
         {
             curMode = rnd.Next(maxAdrMode);
             curType = rnd.Next(maxTypeMails);
-            houseID = reg.GetRndHouseIDFromVillage(inPostOtdel ? i : -1);
+            houseID = reg.GetRndHouseIDFromVillage(inPostOtdel ? -1 : i);
             if (inPostOtdel)
             {   //  генерация отправления для отделения в деревне
                 MailItemInfo mi = new MailItemInfo(curType, nextID++, "", houseID, curMode);
-                villageID = (houseID / 1000) % 10;
-                mi.ChangeMailStatus(3, villageID);
+                //villageID = (houseID / 1000) % 10;
+                //mi.ChangeMailStatus(3, villageID);
+                mi.ChangeMailStatus(3, i);
                 AddMail(mi);
+                //Debug.Log($"");
             }
             else AddMail(new MailItemInfo(curType, nextID++, "", houseID, curMode));
         }

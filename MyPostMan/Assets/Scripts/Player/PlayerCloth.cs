@@ -54,6 +54,14 @@ public class PlayerCloth : MonoBehaviour
         }
     }
 
+    public void DeliveryBox(int houseID, SuportControl pbc, PlayerMovement pm)
+    {
+        for (int i = 0; i < mailsBags.Length; i++)
+        {
+            if (mailsBags[i].gameObject.activeSelf) mailsBags[i].SetHouseID(houseID, pbc, pm);
+        }
+    }
+
     public void HideBagsPanel()
     {
         for (int i = 0; i < mailsBags.Length; i++)

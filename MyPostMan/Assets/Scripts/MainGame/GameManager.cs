@@ -126,6 +126,18 @@ public class GameManager : MonoBehaviour
 
         if (mm_control != null)
         {
+            int expLevel = GameManager.Instance.currentPlayer.skils.GetExpLevel(GameManager.Instance.currentPlayer.totalScore);
+            int strafPoints = GameManager.Instance.currentPlayer.numberBonusDay;
+
+            //mm_control.EndGame(strafPoints, expLevel);
+            if (strafPoints >= 10 || expLevel > 20)
+            {
+                mm_control.EndGame(strafPoints, expLevel);
+            }
+            else
+            {
+                mm_control.NextGameButton(GameManager.Instance.totalRegionInfo != "");
+            }
             //mm_control.ViewRecord();
             //mm_control.ViewDebug($"Game data loaded! Score={GameManager.Instance.currentPlayer.totalScore}  Gold={GameManager.Instance.currentPlayer.totalGold}  warriorsStr=<{data.csvWarriors}>");
             //mm_control.ViewScore();
@@ -133,6 +145,8 @@ public class GameManager : MonoBehaviour
             //mm_control.ViewScore();
             //mm_control.UpdateAudioSource();
         }
+
+
     }
 
     public void SaveGame()

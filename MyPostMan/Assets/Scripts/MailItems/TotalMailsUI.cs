@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -138,6 +139,15 @@ public class TotalMailsUI : MonoBehaviour
         MailItemInfo mi = mails.GetMailByID(mailsID[zn]);
         if (mi != null)
         {
+            if (mi.TypeMail == 1 || mi.TypeMail == 4)
+            {
+                PlayerMovement playerMovement = playerCloth.gameObject.GetComponent<PlayerMovement>();
+                if (playerMovement != null)
+                {
+                    if (playerMovement.IsPostBox == false) playerMovement.SetPostBox(true);
+                    else return;
+                }
+            }
             mi.ChangeMailStatus(2);
             UpdateBagItems();
         }
@@ -149,6 +159,14 @@ public class TotalMailsUI : MonoBehaviour
         MailItemInfo mi = mails.GetMailByID(bagMailsID[zn]);
         if (mi != null)
         {
+            if (mi.TypeMail == 1 || mi.TypeMail == 4)
+            {
+                PlayerMovement playerMovement = playerCloth.gameObject.GetComponent<PlayerMovement>();
+                if (playerMovement != null)
+                {
+                    if (playerMovement.IsPostBox == true) playerMovement.SetPostBox(false);                    
+                }
+            }
             mi.ChangeMailStatus(0);
             UpdateBagItems();
         }

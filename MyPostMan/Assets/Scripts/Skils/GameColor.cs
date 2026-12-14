@@ -59,11 +59,11 @@ public class GameColor : MonoBehaviour
         {
             if ((numColor & (1 << (i + 4))) == 0) nums.Add(i);
         }
+        nameColors.Clear();
         for (i = 0; i < nums.Count; i++)
         {
             nameColors.Add(nameColorRoof[nums[i]]);
         }
-        dropdownColor.options.Clear();
         dropdownColor.options = nameColors.ConvertAll(s => new Dropdown.OptionData(s));
         startBtn.interactable = false;
         isEndGame = true;
@@ -122,7 +122,7 @@ public class GameColor : MonoBehaviour
     {
         skilsUI.PlayFone(1);
 
-        int i = 0;
+        //int i = 0;
         second = 0;
         countTotal = 0;
         countYes = 0;

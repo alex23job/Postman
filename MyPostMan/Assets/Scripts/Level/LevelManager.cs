@@ -8,6 +8,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private VillageControl villageControl;
     [SerializeField] private PostStage postStage;
     [SerializeField] private EndDayUI endDayUI;
+    [SerializeField] private StolbControl[] lights;
+    [SerializeField] private Light sun;
 
     private Village currentVillageInfo = null;
 
@@ -18,6 +20,7 @@ public class LevelManager : MonoBehaviour
     private float deliveryTime = 0;
     private float timer = 0;
     private bool isDelivery = false;
+    private int dayTime = 0;
 
     public int CurrentVillage { get { return currentVillage; } }
     public int DeliveryTime { get { return Mathf.RoundToInt(deliveryTime); } }
@@ -53,19 +56,51 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    public void MoveToVillage(int numVillage)
+    public void MoveToVillage(int numVillage, int currentTime)
     {
         levelUI.PlayFone(1);
         currentVillage = numVillage;
         postStage.SetMails(totalMails);
         deliveryTime = 0;
         levelUI.ViewTime(0);
+
+        dayTime = currentTime;
+        LightControl();
+
         player.ResetVillagePos();
+        player.SetMultSpeed(GameManager.Instance.currentPlayer.skils.GetSpeedMult(false));
         isDelivery = true;
         currentVillageInfo = regionsInfo.GetVillageInfo(currentVillage);
         if (currentVillageInfo != null)
-        {
+        {   
+            levelUI.ViewVillageTitle(currentVillageInfo.VillageName);
             villageControl.SetVillageInfo(currentVillageInfo);
+        }
+    }
+
+    private void LightControl()
+    {
+        int i;
+        bool isLight = true;
+        if (dayTime > 420 || (dayTime > 60 && dayTime < 120))
+        {   //  утро
+            RenderSettings.ambientIntensity = 0.6f;
+            sun.gameObject.SetActive(false);
+        }
+        else if (dayTime < 60)
+        {
+            RenderSettings.ambientIntensity = 0.3f;
+            sun.gameObject.SetActive(false);
+        }
+        else
+        {
+            RenderSettings.ambientIntensity = 1f;
+            sun.gameObject.SetActive(true);
+            isLight = false;
+        }
+        for (i = 0; i < lights.Length; i++) 
+        {
+            lights[i].SetSvet(isLight);
         }
     }
 
@@ -79,11 +114,32 @@ public class LevelManager : MonoBehaviour
         int dopPoints = GameManager.Instance.currentPlayer.GetDopPointSkils();
         GameManager.Instance.currentPlayer.totalGold += dopPoints;
         endDayUI.ViewReport(stat, countAtemptDelivery, dopPoints, GameManager.Instance.currentPlayer.totalGold);
+        GameManager.Instance.currentPlayer.totalScore += GameManager.Instance.currentPlayer.currentScore;
+        GameManager.Instance.currentPlayer.currentScore = 0;
+
+        int expLevel = GameManager.Instance.currentPlayer.skils.GetExpLevel(GameManager.Instance.currentPlayer.totalScore);
+        if ((expLevel >= 6) && (GameManager.Instance.currentPlayer.skils.MaxModeAdress < 2)) GameManager.Instance.currentPlayer.skils.AddModeAdress(); //  1 => 2
+        if ((expLevel >= 10) && (GameManager.Instance.currentPlayer.skils.MaxModeAdress == 2)) GameManager.Instance.currentPlayer.skils.AddModeAdress();    //  2 => 3
+
+        if ((expLevel >= 1) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 1)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  1 => 2
+        if ((expLevel >= 2) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 2)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  2 => 3
+        if ((expLevel >= 3) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 3)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  3 => 4
+        if ((expLevel >= 4) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 4)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  4 => 5
+        if ((expLevel >= 5) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 5)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  5 => 6 max
+        //if ((expLevel >= 6) && (GameManager.Instance.currentPlayer.skils.MaxTypeMails == 6)) GameManager.Instance.currentPlayer.skils.AddTypeMails(); //  3 => 4
+
+
+        if (expLevel >= 8) GameManager.Instance.currentPlayer.skils.LernCloth(3);
+        else if (expLevel >= 6) GameManager.Instance.currentPlayer.skils.LernCloth(2);
+        else if (expLevel >= 3) GameManager.Instance.currentPlayer.skils.LernCloth(1);
 
         totalMails.GenerateNewMails(7, GameManager.Instance.currentPlayer.skils.MaxModeAdress, GameManager.Instance.currentPlayer.skils.MaxTypeMails, regionsInfo, true);
+        totalMails.UpdateAdresses(regionsInfo);
+
+        //print($"LM Report expLevel={expLevel}   mailCount={totalMails.CountMails}");
 
         //  Пока для Debug (без перезагрузки всё итак обновляется)
-        //GameManager.Instance.mailRepositoryInfo = totalMails.ToCsvString();
-        //GameManager.Instance.SaveGame();
+        GameManager.Instance.mailRepositoryInfo = totalMails.ToCsvString();
+        GameManager.Instance.SaveGame();
     }
 }
