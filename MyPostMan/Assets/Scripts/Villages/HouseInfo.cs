@@ -15,7 +15,7 @@ public class HouseInfo
             info.countWindows = (rnd.Next(2) == 0) ? 220 : 1;
         }
         info.numRoofColor = rnd.Next(9);
-        info.numFence = 10 * rnd.Next(7) + rnd.Next(2);
+        info.numFence = 10000 * rnd.Next(2) + 1000 * rnd.Next(2) + 100 * rnd.Next(2) + 10 * rnd.Next(7) + rnd.Next(2);
         info.paramGateDoorWalls = 100 * rnd.Next(3) + 10 * rnd.Next(2) + rnd.Next(7);
         return info;
     }
@@ -23,7 +23,7 @@ public class HouseInfo
     private int id = 0; //  [1][2][3] => 1 - village, 2 - house position, 3 - house prefab
     private int countWindows = 0;   //  [1][2][3] => 1 - windows rights, 2 - windows left, 3 - windows back 
     private int numRoofColor = 0;   //  number roof material
-    private int numFence = 0;   //  [1][2] => 1 - color, 2 - type fence
+    private int numFence = 0;   //  [5][4][3][2][1] => 5 - будка, 4 - навес, 3 - сушилка, 2 - color, 1 - type fence
     private int paramGateDoorWalls = 0; //  [1][2][3] => 1 - type msgBox, 2 - type door, 3 - number wall material
 
     private int modeAdress = 0;

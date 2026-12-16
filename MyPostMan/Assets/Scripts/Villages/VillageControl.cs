@@ -89,13 +89,7 @@ public class VillageControl : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void SetVillageInfo(Village vil)
+    public void SetVillageInfo(Village vil, int curWeather)
     {
         int i;
         villageInfo = vil;
@@ -103,6 +97,10 @@ public class VillageControl : MonoBehaviour
         if (houseList.Count > 0) ClearHouseList();
         ClearFreeGround();
         Quaternion houseRotation = Quaternion.identity;
+        int houseSnow = 0;
+        if (curWeather == 2) houseSnow = 1;
+        else if (villageInfo.OldWeather == 2) houseSnow = 2;
+
         for (i = 0; i < villageInfo.CountHouse; i++)
         {
             houseInfo = villageInfo.GetHouseInfo(i);
@@ -117,17 +115,21 @@ public class VillageControl : MonoBehaviour
                     HouseControl hc = go.GetComponent<HouseControl>();
                     if (hc != null)
                     {
-                        hc.SetHouseInfo(houseInfo);
+                        hc.SetHouseInfo(houseInfo, houseSnow);
+                        if (curWeather == 2) hc.SetSnow(1);    //  идёт снег
+                        else if (villageInfo.OldWeather == 2) hc.SetSnow(2);    //  снег ещё не растаял - проталины
                     }
                     houseList.Add(go);
                 }
             }
         }
+
         storeControl.ViewStoreTitle(villageInfo.StoreName);
-        AddFreeGround();
+        AddFreeGround(curWeather);
+        villageInfo.SetWeather(curWeather);
     }
 
-    private void AddFreeGround()
+    private void AddFreeGround(int curWeather)
     {
         List<int> houseNumberPos = new List<int>();
         houseNumberPos.Add(24); houseNumberPos.Add(25); houseNumberPos.Add(26);
@@ -158,6 +160,34 @@ public class VillageControl : MonoBehaviour
             {
                 GameObject go = Instantiate(groundPrefabs[0], posForGrounds[houseNumberPos[i]], Quaternion.identity);
                 groundList.Add(go);
+            }
+        }
+        foreach (GameObject go in groundList)
+        {
+            GroundControl gc = go.GetComponent<GroundControl>();
+            if (gc != null)
+            {
+                if (curWeather == 0)    //  ясно
+                {
+                    gc.SetDirt(false);
+                    gc.SetSnow(false);
+                    gc.SetWater(false);
+                }
+                if (curWeather == 1)
+                {
+                    gc.SetSnow(false);
+                    gc.SetDirt(true);
+                    gc.SetWater(true);
+                }
+                if (curWeather == 2) gc.SetSnow(true);
+                if (villageInfo != null)
+                {
+                    if (villageInfo.OldWeather == 1) gc.SetWater(true);
+                    if (villageInfo.OldWeather == 2)
+                    {
+                        gc.SetSnow(true);
+                    }
+                }
             }
         }
     }

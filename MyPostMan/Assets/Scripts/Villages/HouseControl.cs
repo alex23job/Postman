@@ -7,6 +7,7 @@ public class HouseControl : MonoBehaviour
     [SerializeField] private GameObject[] doors;
     [SerializeField] private GameObject[] bedLinens;
     [SerializeField] private GameObject[] snowRoofs;
+    [SerializeField] private GameObject baseSnow;
 
     [SerializeField] private GameObject wall;
     [SerializeField] private GameObject roof;
@@ -29,24 +30,28 @@ public class HouseControl : MonoBehaviour
     {
         roofMR = roof.GetComponent<MeshRenderer>();
         wallMR = wall.GetComponent<MeshRenderer>();
+        SetSnow(0);
+        SetCurrentBedLinen(0);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SetSnow(0);
-        SetCurrentBedLinen(0);
     }
 
     public void SetSnow(int numSnow)
     {
+        //print($"HC   SetSnow   numSnow={numSnow}");
         snowRoofs[0].SetActive(numSnow == 1);
         snowRoofs[1].SetActive(numSnow == 2);
+        baseSnow.SetActive(numSnow > 0);
     }
 
-    public void SetHouseInfo(HouseInfo info)
+    public void SetHouseInfo(HouseInfo info, int modeSnow = 0, int modeBedLinen = 0)
     {
         houseInfo = info;
+        SetSnow(modeSnow);
+        //print($"HC  modeSnow={modeSnow}   modeBedLinen={modeBedLinen}");
         BuildHouse();
     }
 

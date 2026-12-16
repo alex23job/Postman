@@ -80,7 +80,7 @@ public class PostStage : MonoBehaviour
     private void UpdateItemPanel()
     {
         int i, countVillageMails = mails.CountVillageMails(levelManager.CurrentVillage);
-        print($"numVil={levelManager.CurrentVillage}  countMails={countVillageMails}   totalMails={mails.CountMails}");
+        //print($"numVil={levelManager.CurrentVillage}  countMails={countVillageMails}   totalMails={mails.CountMails}");
         int countNewMails = 0, countOldMails = 0;
         int countBox = 0, countConvert = 0;
         MailItemInfo mi = null;

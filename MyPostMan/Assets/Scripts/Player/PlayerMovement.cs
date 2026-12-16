@@ -22,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Colliders")]
     [SerializeField] private CapsuleCollider standCollider;
 
+    [SerializeField] private Transform postRoom;
+
     [SerializeField] private GameObject postBox;
     private bool isPostBox = false;
 
@@ -73,6 +75,11 @@ public class PlayerMovement : MonoBehaviour
     public void ResetVillagePos()
     {
         transform.position = villagePos;
+    }
+
+    public void MoveToPostRoom()
+    {
+        transform.position = postRoom.position;
     }
 
     public void SetMultSpeed(float mult)

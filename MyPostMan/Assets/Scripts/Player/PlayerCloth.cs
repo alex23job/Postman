@@ -6,6 +6,7 @@ public class PlayerCloth : MonoBehaviour
     [SerializeField] private BagMails[] mailsBags;
     [SerializeField] private GameObject[] mailsMsgs;
     [SerializeField] private LevelManager levelManager;
+    [SerializeField] private PlayerWeatherUI weatherUI;
 
     [SerializeField] private GameObject clothPanel;
     [SerializeField] private Toggle toggleCap;
@@ -16,6 +17,23 @@ public class PlayerCloth : MonoBehaviour
     [SerializeField] private GameObject schuba;
     [SerializeField] private GameObject[] bags;
     [SerializeField] private GameObject[] bots;
+
+    [SerializeField] private int maxWater = 60;
+    [SerializeField] private int maxMoroz = 120;
+    private int countInWater = 0;
+    private int countMoroz = 100;
+    private bool isTotalMoroz = false;
+    //private bool isMoroz = false;
+    private bool isInWater = false;
+    private PlayerMovement pm = null;
+    private bool isSchuba = false;
+    private bool isWelingtons = false;
+    private bool isValenki = false;
+
+    private void Awake()
+    {
+        pm = gameObject.GetComponent<PlayerMovement>();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -116,6 +134,7 @@ public class PlayerCloth : MonoBehaviour
             if (i % 2 == 0) bags[i].SetActive(toggleSchuba.isOn == false);
             else bags[i].SetActive(toggleSchuba.isOn == true);
         }
+        isSchuba = toggleSchuba.isOn;
         GameManager.Instance.currentPlayer.skils.ChangeCloth(3, toggleSchuba.isOn);
     }
 
@@ -130,6 +149,7 @@ public class PlayerCloth : MonoBehaviour
     {
         int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
         bots[1].SetActive(togglesBots[1].isOn);
+        isWelingtons = togglesBots[1].isOn;
         GameManager.Instance.currentPlayer.skils.ChangeCloth(1, togglesBots[1].isOn);
     }
 
@@ -137,6 +157,71 @@ public class PlayerCloth : MonoBehaviour
     {
         int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
         bots[2].SetActive(togglesBots[2].isOn);
+        isValenki = togglesBots[2].isOn;
         GameManager.Instance.currentPlayer.skils.ChangeCloth(2, togglesBots[2].isOn);
+    }
+
+    public void ViewWeatherPanel(bool val)
+    {
+        if (val)
+        {
+            countInWater = 0;
+            countMoroz = 2 * maxMoroz;
+            isTotalMoroz = false;
+            int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
+            isSchuba = (cloth / 10000) % 10 == 2;
+            isWelingtons = (cloth / 100) % 10 == 2;
+            isValenki = (cloth / 1000) % 10 == 2;
+        }
+        weatherUI.ViewWeatherPanel(val);
+    }
+
+    public void SetMoroz()
+    {
+        isTotalMoroz = true;
+    }
+
+    public void ChechWeatherPanel(int zn)
+    {
+        if (isTotalMoroz)
+        {
+            if (!isValenki) countMoroz--;
+            if (!isSchuba) countMoroz--;
+            if (countMoroz <= 0)
+            {
+                //countMoroz = 0;
+                countMoroz = 2 * maxMoroz;
+                levelManager.LossWeather(1);
+            }
+            weatherUI.ViewTermo(countMoroz, 2 * maxMoroz);
+        }
+        if (isInWater)
+        {
+            if (isWelingtons) return;
+            countInWater++;
+            if (countInWater >= maxWater)
+            {
+                //countInWater = maxWater;
+                countInWater = 0;
+                levelManager.LossWeather(2);
+            }
+            weatherUI.ViewWater(countInWater, maxWater);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Water"))
+        {
+            isInWater = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Water"))
+        {
+            isInWater = false;
+        }
     }
 }

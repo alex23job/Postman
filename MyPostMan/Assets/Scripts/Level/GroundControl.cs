@@ -11,27 +11,31 @@ public class GroundControl : MonoBehaviour
     private Material baseMat;
     private MeshRenderer groundMR = null;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {        
+    private void Awake()
+    {
         groundMR = ground.GetComponent<MeshRenderer>();
         baseMat = groundMR.materials[0];
         snow.SetActive(false);        
         if (water != null) water.SetActive(false);
     }
-
-    public void SetSnow()
-    {
-        snow.SetActive(true);
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {                     
     }
 
-    public void SetDirt()
+    public void SetSnow(bool val = true)
     {
-        groundMR.materials = new Material[] { dirtMat };
+        snow.SetActive(val);
     }
 
-    public void SetWater()
+    public void SetDirt(bool val = true)
     {
-        if (mode == 2) water.SetActive(true);
+        if (val) groundMR.materials = new Material[] { dirtMat };
+        else groundMR.materials = new Material[] { baseMat };
+    }
+
+    public void SetWater(bool val = true)
+    {
+        if (mode == 2) water.SetActive(val);
     }
 }

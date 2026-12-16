@@ -64,6 +64,13 @@ public class RegionsInfo
         return sb.ToString();
     }
 
+    public string ToCsvStringCurrentRegion(char sep = '#')
+    {
+        StringBuilder sb = new StringBuilder();
+        foreach (Village village in villages) sb.Append($"{village.ToCsvString()}{sep}");
+        return sb.ToString();
+    }
+
     public Village GetVillageInfo(int num)
     {
         if (num >= 0 && num < villages.Count) return villages[num];
