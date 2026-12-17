@@ -92,6 +92,7 @@ public class VillageControl : MonoBehaviour
     public void SetVillageInfo(Village vil, int curWeather)
     {
         int i;
+        int modeBedLinen = 0;
         villageInfo = vil;
         HouseInfo houseInfo = null;
         if (houseList.Count > 0) ClearHouseList();
@@ -115,7 +116,8 @@ public class VillageControl : MonoBehaviour
                     HouseControl hc = go.GetComponent<HouseControl>();
                     if (hc != null)
                     {
-                        hc.SetHouseInfo(houseInfo, houseSnow);
+                        if (curWeather == 0) modeBedLinen = UnityEngine.Random.Range(0, 3);
+                        hc.SetHouseInfo(houseInfo, houseSnow, modeBedLinen);
                         if (curWeather == 2) hc.SetSnow(1);    //  идёт снег
                         else if (villageInfo.OldWeather == 2) hc.SetSnow(2);    //  снег ещё не растаял - проталины
                     }

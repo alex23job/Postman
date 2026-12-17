@@ -23,7 +23,7 @@ public class PlayerCloth : MonoBehaviour
     private int countInWater = 0;
     private int countMoroz = 100;
     private bool isTotalMoroz = false;
-    //private bool isMoroz = false;
+    private bool isMoroz = false;
     private bool isInWater = false;
     private PlayerMovement pm = null;
     private bool isSchuba = false;
@@ -68,7 +68,7 @@ public class PlayerCloth : MonoBehaviour
     {
         for (int i = 0; i < mailsBags.Length; i++)
         {
-            if (mailsBags[i].gameObject.activeSelf) mailsBags[i].SetHouseID(houseID, pbc);
+            if (mailsBags[i].gameObject.activeInHierarchy) mailsBags[i].SetHouseID(houseID, pbc);
         }
     }
 
@@ -76,7 +76,7 @@ public class PlayerCloth : MonoBehaviour
     {
         for (int i = 0; i < mailsBags.Length; i++)
         {
-            if (mailsBags[i].gameObject.activeSelf) mailsBags[i].SetHouseID(houseID, pbc, pm);
+            if (mailsBags[i].gameObject.activeInHierarchy) mailsBags[i].SetHouseID(houseID, pbc, pm);
         }
     }
 
@@ -168,6 +168,7 @@ public class PlayerCloth : MonoBehaviour
             countInWater = 0;
             countMoroz = 2 * maxMoroz;
             isTotalMoroz = false;
+            isMoroz = false;
             int cloth = GameManager.Instance.currentPlayer.skils.Cloth;
             isSchuba = (cloth / 10000) % 10 == 2;
             isWelingtons = (cloth / 100) % 10 == 2;
@@ -179,14 +180,26 @@ public class PlayerCloth : MonoBehaviour
     public void SetMoroz()
     {
         isTotalMoroz = true;
+        isMoroz = true;
     }
 
     public void ChechWeatherPanel(int zn)
     {
-        if (isTotalMoroz)
+        if (isTotalMoroz) // && isMoroz)
         {
-            if (!isValenki) countMoroz--;
-            if (!isSchuba) countMoroz--;
+            if (isMoroz)
+            {   //  на улице
+                if (!isValenki) countMoroz--;
+                if (!isSchuba) countMoroz--;
+            }
+            else
+            {   //  на почте или в магазине
+                if (countMoroz < 2 * maxMoroz)
+                {
+                    countMoroz += 4;
+                    if (countMoroz > 2 * maxMoroz) countMoroz = 2 * maxMoroz;
+                }
+            }
             if (countMoroz <= 0)
             {
                 //countMoroz = 0;
@@ -215,6 +228,12 @@ public class PlayerCloth : MonoBehaviour
         {
             isInWater = true;
         }
+        if (other.CompareTag("PostStory"))
+        {
+            isMoroz = false;
+            StorePostControl spc = other.transform.parent.GetComponent<StorePostControl>();
+            if (spc != null) spc.ViewLight(true);
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -222,6 +241,12 @@ public class PlayerCloth : MonoBehaviour
         if (other.CompareTag("Water"))
         {
             isInWater = false;
+        }
+        if (other.CompareTag("PostStory"))
+        {
+            isMoroz = true;
+            StorePostControl spc = other.transform.parent.GetComponent<StorePostControl>();
+            if (spc != null) spc.ViewLight(false);
         }
     }
 }

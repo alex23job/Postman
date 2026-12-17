@@ -3,42 +3,7 @@ guid: cf457dd3926b6964486012b6e9fee973
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: dirt-6
-    second: {fileID: 2800000, guid: 4cd93002b2e059a4b81a0eefd8b9e73f, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: ground-1
-    second: {fileID: 2800000, guid: 75904cbecce2158459ae451a34329e67, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: plank-3
-    second: {fileID: 2800000, guid: 091ea625ae7673a4284495673f152a30, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: plank-9
-    second: {fileID: 2800000, guid: 91348ebb40dec45439f4110909c750a3, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: road-brick-1
-    second: {fileID: 2800000, guid: c4e4d73978fa7254cb3f5ef7a6b52b46, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: snow-1
-    second: {fileID: 2800000, guid: abd12060dd682d8488f3f57c4dd4fcd3, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: wood-3
-    second: {fileID: 2800000, guid: 8118f6f1221089c4e9e3dfeda5196814, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

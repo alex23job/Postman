@@ -19,7 +19,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &93903756468439851
 Transform:
@@ -168,7 +168,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7159645550368920050
 Transform:
@@ -271,9 +271,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 93903756468439851}
     m_Modifications:
+    - target: {fileID: 173487031482666204, guid: 868f52656856c804fb2abaddcb67e396, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1622673340205379618, guid: 868f52656856c804fb2abaddcb67e396, type: 3}
       propertyPath: m_Name
       value: PostBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 1622673340205379618, guid: 868f52656856c804fb2abaddcb67e396, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2356257529536721658, guid: 868f52656856c804fb2abaddcb67e396, type: 3}
       propertyPath: m_LocalScale.x

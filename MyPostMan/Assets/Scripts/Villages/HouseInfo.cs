@@ -15,7 +15,7 @@ public class HouseInfo
             info.countWindows = (rnd.Next(2) == 0) ? 220 : 1;
         }
         info.numRoofColor = rnd.Next(9);
-        info.numFence = 10000 * rnd.Next(2) + 1000 * rnd.Next(2) + 100 * rnd.Next(2) + 10 * rnd.Next(7) + rnd.Next(2);
+        info.numFence = 10000 * (rnd.Next(4) == 0 ? 1 : 0) + 1000 * (rnd.Next(3) == 0 ? 1 : 0) + 100 * rnd.Next(2) + 10 * rnd.Next(7) + rnd.Next(2);
         info.paramGateDoorWalls = 100 * rnd.Next(3) + 10 * rnd.Next(2) + rnd.Next(7);
         return info;
     }

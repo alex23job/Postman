@@ -8,6 +8,8 @@ public class HouseControl : MonoBehaviour
     [SerializeField] private GameObject[] bedLinens;
     [SerializeField] private GameObject[] snowRoofs;
     [SerializeField] private GameObject baseSnow;
+    [SerializeField] private GameObject dogHouse;
+    [SerializeField] private GameObject shed;
 
     [SerializeField] private GameObject wall;
     [SerializeField] private GameObject roof;
@@ -17,6 +19,8 @@ public class HouseControl : MonoBehaviour
 
     [SerializeField] private PostBoxControl postBoxControl;
     [SerializeField] private SuportControl suportControl;
+    [SerializeField] private DogHouseControl dogHouseControl;
+    [SerializeField] private ShedControl shedControl;
 
     private HouseInfo houseInfo;
     private MeshRenderer fenceMR = null;
@@ -32,6 +36,7 @@ public class HouseControl : MonoBehaviour
         wallMR = wall.GetComponent<MeshRenderer>();
         SetSnow(0);
         SetCurrentBedLinen(0);
+        HideShedAndDogHouse();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,6 +50,8 @@ public class HouseControl : MonoBehaviour
         snowRoofs[0].SetActive(numSnow == 1);
         snowRoofs[1].SetActive(numSnow == 2);
         baseSnow.SetActive(numSnow > 0);
+        if (houseInfo != null && ((houseInfo.NumFence / 10000) % 10 > 0)) dogHouseControl.SetSnow(numSnow > 0);
+        if (houseInfo != null && ((houseInfo.NumFence / 1000) % 10 > 0)) shedControl.SetSnow(numSnow > 0);
     }
 
     public void SetHouseInfo(HouseInfo info, int modeSnow = 0, int modeBedLinen = 0)
@@ -52,10 +59,10 @@ public class HouseControl : MonoBehaviour
         houseInfo = info;
         SetSnow(modeSnow);
         //print($"HC  modeSnow={modeSnow}   modeBedLinen={modeBedLinen}");
-        BuildHouse();
+        BuildHouse(modeBedLinen);
     }
 
-    public void BuildHouse()
+    public void BuildHouse(int modeBedLinen = 0)
     {
         int i, num;
         for (i = 0; i < windows.Length; i++)
@@ -83,6 +90,24 @@ public class HouseControl : MonoBehaviour
         else fences[1].SetActive(false);
         num = (houseInfo.NumFence / 10) % 10;
         if (num > 0) SetFenceMaterial(num);
+
+        if (((houseInfo.NumFence / 100) % 10) > 0)  //  сушилка
+        {
+            if (modeBedLinen >= 0 && modeBedLinen < 3)
+            {
+                bedLinens[modeBedLinen].SetActive(true);
+            }
+            else bedLinens[0].SetActive(true);
+        }
+
+        if ((houseInfo.NumFence / 10000) % 10 > 0)  //  будка
+        {
+            dogHouse.SetActive(true);
+        }
+        if ((houseInfo.NumFence / 1000) % 10 > 0)   //  сарай
+        {
+            shed.SetActive(true);
+        }
 
         doors[0].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 0);
         doors[1].SetActive(((houseInfo.ParamGateDoorWalls / 10) % 10) == 1);
@@ -128,6 +153,11 @@ public class HouseControl : MonoBehaviour
         }
     }
 
+    private void HideShedAndDogHouse()
+    {
+        shed.SetActive(false);
+        dogHouse.SetActive(false);
+    }
     public void SetFenceMaterial(int numCol)
     {
         Color col = Color.white;

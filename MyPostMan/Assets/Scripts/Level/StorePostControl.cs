@@ -4,6 +4,8 @@ using UnityEngine.UI;
 public class StorePostControl : MonoBehaviour
 {
     [SerializeField] private Text storeTitle;
+    [SerializeField] private GameObject lights;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,5 +21,10 @@ public class StorePostControl : MonoBehaviour
     public void ViewStoreTitle(string name)
     {
         storeTitle.text = name;
+    }
+
+    public void ViewLight(bool val)
+    {
+        lights.SetActive(val);
     }
 }

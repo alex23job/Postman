@@ -111,11 +111,13 @@ public class SkilsUI : MonoBehaviour
 
     public void LoadLevel()
     {
+        GameManager.Instance.SaveGame();
         SceneManager.LoadScene("LevelScene");
     }
 
     public void LoadMenu()
     {
+        GameManager.Instance.SaveGame();
         SceneManager.LoadScene("MainScene");
     }
 
